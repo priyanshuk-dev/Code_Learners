@@ -1,14 +1,274 @@
-import React from 'react';
-import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
-import { Link, NavLink } from 'react-router-dom';
-const fe = NavLink;
-import Footer from '../components/Footer';
-import { Bl, Ie, Uf, Yf, fs, h3, j3, m3, ta, v3 } from '../components/Icons';
+import { useState } from 'react';
+import {
+  BookOpen,
+  Code2,
+  GitBranch,
+  Keyboard,
+  Puzzle,
+  Search,
+  Sparkles,
+  Terminal,
+  Zap,
+} from 'lucide-react';
+import LanguagePageLayout from '../components/LanguagePageLayout';
+import TiltCard from '../components/TiltCard';
+import { VsCodeIcon } from '../components/BrandIcons';
 
-const b = React;
-const ae = Link;
-const wt = Footer;
-const l = { jsx, jsxs, Fragment };
-const Q3=[{icon:l.jsx(Yf,{}),name:"Windows",desc:"Install VS Code on Windows",color:"#0078d4"},{icon:l.jsx(fs,{}),name:"macOS",desc:"Install VS Code on macOS",color:"#0078d4"},{icon:l.jsx(Uf,{}),name:"Linux",desc:"Install VS Code on Linux",color:"#0078d4"}],Z3=[{key:"Ctrl + P",desc:"Quick Open File"},{key:"Ctrl + Shift + P",desc:"Command Palette"},{key:"Ctrl + /",desc:"Toggle Line Comment"},{key:"Ctrl + B",desc:"Toggle Sidebar"},{key:"Ctrl + Shift + O",desc:"Go to Symbol"},{key:"Ctrl + Shift + F",desc:"Find in Files"},{key:"Ctrl + Shift + M",desc:"Show Problems"},{key:"Ctrl + Space",desc:"Trigger Suggest"},{key:"Alt + Click",desc:"Multi-cursor"},{key:"F2",desc:"Rename Symbol"}],K3=[{name:"Prettier",desc:"Code formatter",icon:l.jsx(v3,{style:{color:"#0078d4"}})},{name:"ESLint",desc:"JavaScript/TypeScript linter",icon:l.jsx(Bl,{style:{color:"#0078d4"}})},{name:"GitLens",desc:"Git supercharged",icon:l.jsx(Ie,{style:{color:"#0078d4"}})},{name:"Live Server",desc:"Launch a local dev server",icon:l.jsx(ta,{style:{color:"#0078d4"}})},{name:"Bracket Pair Colorizer",desc:"Colorize matching brackets",icon:l.jsx(j3,{style:{color:"#0078d4"}})},{name:"Path Intellisense",desc:"Auto-complete filenames",icon:l.jsx(m3,{style:{color:"#0078d4"}})}],J3=[{title:"Zen Mode",desc:"Press Ctrl+K Z to enter distraction-free coding."},{title:"Split Editor",desc:"Use Ctrl+ to split the editor and work on multiple files side by side."},{title:"Multi-cursor Editing",desc:"Hold Alt and click to add multiple cursors for simultaneous editing."},{title:"Integrated Terminal",desc:"Press Ctrl+` to open the built-in terminal."},{title:"Quick File Navigation",desc:"Use Ctrl+P to quickly jump to any file in your project."},{title:"Command Palette",desc:"Ctrl+Shift+P gives you access to all commands and settings."},{title:"Drag and Drop Tabs",desc:"Rearrange your open files by dragging their tabs."}];function W3(){const c=b.useRef(null),d=b.useRef([]),h=b.useRef([]),[u,v]=b.useState(null),[p,S]=b.useState(!1),A=()=>S(!p);b.useEffect(()=>{const f="Master VS Code";let N=0,m;c.current&&(c.current.querySelector("h1").textContent="");const C=()=>{c.current&&N<f.length&&(c.current.querySelector("h1").textContent+=f.charAt(N),N++,m=setTimeout(C,100))};return m=setTimeout(C,500),()=>clearTimeout(m)},[]),b.useEffect(()=>{const f=new IntersectionObserver(N=>{N.forEach(m=>{m.isIntersecting&&(m.target.style.opacity="1",m.target.style.transform="translateY(0)")})},{threshold:.1});return d.current.forEach(N=>{N&&(N.style.opacity="0",N.style.transform="translateY(30px)",N.style.transition="opacity 0.8s ease, transform 0.8s ease",f.observe(N))}),()=>f.disconnect()},[]);const y=f=>v(f);return l.jsxs("div",{className:"vscode-learn-page",children:[l.jsx("nav",{className:"navbar",children:l.jsxs("div",{className:"nav-container",children:[l.jsx("div",{className:"nav-logo",children:l.jsx(ae,{to:"/",children:"CodeLearners"})}),l.jsxs("ul",{className:`nav-menu ${p?"active":""}`,children:[l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/",className:"nav-link",onClick:()=>S(!1),end:!0,children:"Home"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/cards",className:"nav-link",onClick:()=>S(!1),children:"Coding"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/about",className:"nav-link",onClick:()=>S(!1),children:"About"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/contact",className:"nav-link",onClick:()=>S(!1),children:"Contact"})})]}),l.jsxs("div",{className:`hamburger ${p?"active":""}`,onClick:A,children:[l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"})]})]})}),l.jsxs("header",{className:"hero-section",children:[l.jsxs("div",{className:"hero-content",ref:c,children:[l.jsx("img",{src:"https://code.visualstudio.com/assets/images/code-stable.png",alt:"VS Code Logo",className:"hero-logo"}),l.jsx("h1",{children:"Master VS Code"}),l.jsxs("p",{className:"hero-subtitle",children:["Your journey to becoming a VS Code pro starts here.",l.jsx("br",{}),"Install, customize, and supercharge your coding with the best tools and tricks."]}),l.jsx("a",{href:"#platform-select",className:"cta-btn",children:"Start Learning"})]}),l.jsx("div",{className:"hero-bg-anim","aria-hidden":"true"})]}),l.jsx("section",{id:"platform-select",className:"platform-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",ref:f=>d.current[8]=f,children:"Choose Your Platform"}),l.jsx("p",{className:"section-subtitle animate-fade-in-delay",ref:f=>d.current[9]=f,children:"Select your operating system to get personalized installation instructions"}),l.jsx("div",{className:"platform-grid",children:Q3.map((f,N)=>l.jsxs("div",{className:`platform-card animate-fade-in-delay ${u===f.name?"selected":""}`,ref:m=>h.current[N]=m,onClick:()=>y(f.name),children:[l.jsx("div",{className:"platform-icon",style:{color:f.color},children:f.icon}),l.jsx("h3",{children:f.name}),l.jsx("p",{children:f.desc}),l.jsx("div",{className:"platform-select-btn",children:u===f.name?"Selected ✓":"Select Platform"})]},f.name))})]})}),l.jsxs("section",{id:"install-guides",className:"install-guides-section",style:{display:u?"block":"none"},children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Install VS Code"}),l.jsxs("div",{id:"guide-windows",className:"os-guide",style:{display:u==="Windows"?"block":"none",animation:u==="Windows"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install VS Code on Windows"}),l.jsxs("ol",{className:"install-steps",children:[l.jsxs("li",{children:["Go to the ",l.jsx("a",{href:"https://code.visualstudio.com/download",target:"_blank",rel:"noopener",children:"official VS Code downloads page"}),"."]}),l.jsx("li",{children:"Download the Windows installer and run it."}),l.jsx("li",{children:'Follow the setup wizard and select "Add to PATH" and "Register as default editor".'}),l.jsx("li",{children:"After installation, open VS Code from the Start menu."}),l.jsxs("li",{children:["Verify installation by opening the Command Palette (Ctrl+Shift+P) and typing ",l.jsx("code",{children:"version"}),"."]})]}),l.jsx("img",{src:"https://code.visualstudio.com/assets/docs/setup/win/win-install.png",alt:"VS Code Windows Installer",className:"install-img"}),l.jsx("a",{href:"https://code.visualstudio.com/docs/setup/windows",target:"_blank",rel:"noopener",className:"resource-link",children:"VS Code Docs: Windows Install"})]}),l.jsxs("div",{id:"guide-macos",className:"os-guide",style:{display:u==="macOS"?"block":"none",animation:u==="macOS"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install VS Code on macOS"}),l.jsxs("ol",{className:"install-steps",children:[l.jsxs("li",{children:["Go to the ",l.jsx("a",{href:"https://code.visualstudio.com/download",target:"_blank",rel:"noopener",children:"official VS Code downloads page"}),"."]}),l.jsx("li",{children:"Download the macOS zip and drag VS Code to Applications."}),l.jsx("li",{children:"Open VS Code from Launchpad or Spotlight."}),l.jsxs("li",{children:["Verify installation by opening the Command Palette (Cmd+Shift+P) and typing ",l.jsx("code",{children:"version"}),"."]})]}),l.jsx("img",{src:"https://code.visualstudio.com/assets/docs/setup/mac/mac-install.png",alt:"VS Code macOS Installer",className:"install-img"}),l.jsx("a",{href:"https://code.visualstudio.com/docs/setup/mac",target:"_blank",rel:"noopener",className:"resource-link",children:"VS Code Docs: macOS Install"})]}),l.jsxs("div",{id:"guide-linux",className:"os-guide",style:{display:u==="Linux"?"block":"none",animation:u==="Linux"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install VS Code on Linux"}),l.jsxs("ol",{className:"install-steps",children:[l.jsxs("li",{children:["Go to the ",l.jsx("a",{href:"https://code.visualstudio.com/download",target:"_blank",rel:"noopener",children:"official VS Code downloads page"}),"."]}),l.jsx("li",{children:"Download the .deb or .rpm package for your distribution."}),l.jsxs("li",{children:["Install using your package manager (e.g., ",l.jsx("code",{children:"sudo dpkg -i code_*.deb"})," or ",l.jsx("code",{children:"sudo rpm -i code-*.rpm"}),")."]}),l.jsxs("li",{children:["Open VS Code from your application launcher or terminal (",l.jsx("code",{children:"code"})," command)."]}),l.jsxs("li",{children:["Verify installation by opening the Command Palette (Ctrl+Shift+P) and typing ",l.jsx("code",{children:"version"}),"."]})]}),l.jsx("img",{src:"https://code.visualstudio.com/assets/docs/setup/linux/linux-install.png",alt:"VS Code Linux Installer",className:"install-img"}),l.jsx("a",{href:"https://code.visualstudio.com/docs/setup/linux",target:"_blank",rel:"noopener",className:"resource-link",children:"VS Code Docs: Linux Install"})]})]}),l.jsx("section",{className:"shortcuts-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",ref:f=>d.current[10]=f,children:"Essential Shortcut Keys"}),l.jsx("div",{className:"shortcuts-grid",children:Z3.map((f,N)=>l.jsxs("div",{className:"shortcut-card animate-fade-in-delay",ref:m=>d.current[20+N]=m,children:[l.jsx("span",{className:"shortcut-key",children:f.key}),l.jsx("span",{className:"shortcut-desc",children:f.desc})]},N))})]})}),l.jsx("section",{className:"extensions-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",ref:f=>d.current[11]=f,children:"Must-Have Extensions"}),l.jsx("div",{className:"extensions-grid",children:K3.map((f,N)=>l.jsxs("div",{className:"extension-card animate-fade-in-delay",ref:m=>d.current[30+N]=m,children:[l.jsx("div",{className:"extension-icon",children:f.icon}),l.jsxs("div",{className:"extension-info",children:[l.jsx("h3",{children:f.name}),l.jsx("p",{children:f.desc})]})]},N))})]})}),l.jsx("section",{className:"tricks-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",ref:f=>d.current[12]=f,children:"VS Code Productivity Tricks"}),l.jsx("div",{className:"tricks-grid",children:J3.map((f,N)=>l.jsxs("div",{className:"trick-card animate-fade-in-delay",ref:m=>d.current[40+N]=m,children:[l.jsx("h3",{children:f.title}),l.jsx("p",{children:f.desc})]},N))})]})}),l.jsx(wt,{})]})}
+const SHORTCUTS = [
+  { key: 'Ctrl + P', mac: 'Cmd + P', desc: 'Quick Open any file in your workspace' },
+  { key: 'Ctrl + Shift + P', mac: 'Cmd + Shift + P', desc: 'Open Command Palette (every VS Code action)' },
+  { key: 'Ctrl + `', mac: 'Ctrl + `', desc: 'Toggle the integrated terminal' },
+  { key: 'Ctrl + \\', mac: 'Cmd + \\', desc: 'Split editor side-by-side' },
+  { key: 'Ctrl + /', mac: 'Cmd + /', desc: 'Toggle line comment' },
+  { key: 'Ctrl + B', mac: 'Cmd + B', desc: 'Toggle Explorer sidebar' },
+  { key: 'Ctrl + Shift + F', mac: 'Cmd + Shift + F', desc: 'Search across all files in project' },
+  { key: 'Alt + Click', mac: 'Option + Click', desc: 'Place multiple cursors for parallel edits' },
+  { key: 'F2', mac: 'F2', desc: 'Smart rename symbol across all imports' },
+];
 
-export default W3;
+const EXTENSIONS = [
+  {
+    icon: <Sparkles size={22} />,
+    name: 'Prettier',
+    desc: 'Auto-formats JS, TS, CSS, HTML, and JSON consistently every time you save.',
+  },
+  {
+    icon: <Code2 size={22} />,
+    name: 'ESLint',
+    desc: 'Catches JavaScript/React bugs and unused variables in real time as you type.',
+  },
+  {
+    icon: <GitBranch size={22} />,
+    name: 'GitLens',
+    desc: 'Inline commit history, blame annotations, and visual branch comparisons.',
+  },
+  {
+    icon: <Zap size={22} />,
+    name: 'Live Server',
+    desc: 'Spin up a local auto-reloading server for plain HTML/CSS/JS pages in one click.',
+  },
+  {
+    icon: <Terminal size={22} />,
+    name: 'Error Lens',
+    desc: 'Highlights warnings and syntax errors inline at the end of the line so nothing hides.',
+  },
+  {
+    icon: <Puzzle size={22} />,
+    name: 'Path Intellisense',
+    desc: 'Autocompletes relative file paths and asset imports accurately.',
+  },
+];
+
+const TRICKS = [
+  {
+    title: 'Zen Mode (Ctrl + K Z)',
+    desc: 'Hide distractions and focus purely on your code. Press Esc twice to exit.',
+  },
+  {
+    title: 'Built-in Bracket Pair Colorization',
+    desc: 'Already built directly into modern VS Code — enable it in Settings without extra extensions.',
+  },
+  {
+    title: 'Format on Save',
+    desc: 'Enable "Editor: Format On Save" in Settings so indentation stays effortless.',
+  },
+  {
+    title: 'Select Next Occurrence (Ctrl + D)',
+    desc: 'Highlight a word and press Ctrl + D (Cmd + D on Mac) to edit matching variables together.',
+  },
+];
+
+function VscodeExtras() {
+  const [shortcutFilter, setShortcutFilter] = useState('');
+  const [osMode, setOsMode] = useState('win');
+
+  const visibleShortcuts = SHORTCUTS.filter(
+    (s) =>
+      s.key.toLowerCase().includes(shortcutFilter.toLowerCase()) ||
+      s.mac.toLowerCase().includes(shortcutFilter.toLowerCase()) ||
+      s.desc.toLowerCase().includes(shortcutFilter.toLowerCase())
+  );
+
+  return (
+    <>
+      <section className="page-section">
+        <div className="container">
+          <div className="section-header">
+            <h2 className="section-title">Essential Keyboard Shortcuts</h2>
+            <p className="section-subtitle">
+              Switch between Windows/Linux and macOS bindings or search any command below.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '1rem',
+              marginBottom: '1.75rem',
+            }}
+          >
+            <div className="tab-bar" style={{ marginBottom: 0 }}>
+              <button
+                type="button"
+                className={`tab-pill ${osMode === 'win' ? 'active' : ''}`}
+                onClick={() => setOsMode('win')}
+              >
+                <Keyboard size={15} /> Windows / Linux
+              </button>
+              <button
+                type="button"
+                className={`tab-pill ${osMode === 'mac' ? 'active' : ''}`}
+                onClick={() => setOsMode('mac')}
+              >
+                <Keyboard size={15} /> macOS
+              </button>
+            </div>
+
+            <div className="form-input-wrap" style={{ minWidth: 260, maxWidth: 340 }}>
+              <Search size={16} style={{ color: 'var(--cyan)' }} />
+              <input
+                type="search"
+                placeholder="Filter shortcuts (e.g. terminal, split)..."
+                aria-label="Filter shortcuts"
+                value={shortcutFilter}
+                onChange={(e) => setShortcutFilter(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="grid-3">
+            {visibleShortcuts.map((item) => (
+              <TiltCard key={item.key} className="feature-card">
+                <span className="shortcut-key">{osMode === 'win' ? item.key : item.mac}</span>
+                <p>{item.desc}</p>
+              </TiltCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="page-section">
+        <div className="container">
+          <div className="section-header">
+            <h2 className="section-title">Must-Have Extensions</h2>
+            <p className="section-subtitle">
+              Keep your editor fast and helpful with these high-signal extensions.
+            </p>
+          </div>
+          <div className="grid-3">
+            {EXTENSIONS.map((ext) => (
+              <TiltCard key={ext.name} className="feature-card">
+                <div className="feature-icon-box">{ext.icon}</div>
+                <h3>{ext.name}</h3>
+                <p>{ext.desc}</p>
+              </TiltCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="page-section">
+        <div className="container">
+          <div className="section-header">
+            <h2 className="section-title">Pro Productivity Tricks</h2>
+          </div>
+          <div className="grid-2">
+            {TRICKS.map((trick) => (
+              <TiltCard key={trick.title} className="feature-card">
+                <h3 style={{ color: 'var(--cyan)' }}>{trick.title}</h3>
+                <p>{trick.desc}</p>
+              </TiltCard>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default function VscodeLearn() {
+  return (
+    <LanguagePageLayout
+      badge="Editor Academy"
+      title="Master"
+      gradientTitle="VS Code"
+      subtitle="Install Visual Studio Code properly, enable the `code` terminal command, and unlock pro shortcuts and extensions."
+      heroIcon={<VsCodeIcon size={64} style={{ color: '#22d3ee' }} />}
+      stackTags={['Command Palette', 'Integrated Terminal', 'Extensions', 'Git Integration', 'Format on Save']}
+      osGuides={{
+        windows: {
+          heading: 'Install VS Code on Windows 10 / 11',
+          officialLabel: 'Download VS Code',
+          officialUrl: 'https://code.visualstudio.com/download',
+          steps: [
+            'Download the Windows User Installer from code.visualstudio.com or install via winget below.',
+            'During setup, check "Add to PATH" and "Open with Code" in Explorer context menu.',
+            'Launch VS Code from any project folder by typing code . in PowerShell.',
+          ],
+          commandTitle: 'PowerShell (winget)',
+          command: `winget install Microsoft.VisualStudioCode\ncode --version`,
+        },
+        macos: {
+          heading: 'Install VS Code on macOS',
+          officialLabel: 'macOS Setup Docs',
+          officialUrl: 'https://code.visualstudio.com/docs/setup/mac',
+          steps: [
+            'Download VS Code for macOS (or install via brew install --cask visual-studio-code) and move Visual Studio Code.app into Applications.',
+            'Open VS Code, press Cmd + Shift + P, and run: Shell Command: Install "code" command in PATH.',
+            'Test in Terminal by running code --version.',
+          ],
+          commandTitle: 'macOS Terminal (Homebrew)',
+          command: `brew install --cask visual-studio-code\ncode --version`,
+        },
+        linux: {
+          heading: 'Install VS Code on Linux',
+          officialLabel: 'Linux Setup Docs',
+          officialUrl: 'https://code.visualstudio.com/docs/setup/linux',
+          steps: [
+            'Download the official .deb (Ubuntu/Debian) or .rpm (Fedora) package from code.visualstudio.com, or install via Snap.',
+            'Install the package so automatic updates stay wired to your package manager.',
+            'Verify with code --version in your terminal.',
+          ],
+          commandTitle: 'Ubuntu / Debian Terminal',
+          command: `sudo snap install code --classic\ncode --version`,
+        },
+      }}
+      extraSection={<VscodeExtras />}
+      resources={[
+        {
+          icon: <BookOpen size={24} />,
+          title: 'Official VS Code Guides',
+          links: [
+            { label: 'VS Code Official Docs', url: 'https://code.visualstudio.com/docs' },
+            { label: 'Windows Setup Guide', url: 'https://code.visualstudio.com/docs/setup/windows' },
+            { label: 'macOS Setup Guide', url: 'https://code.visualstudio.com/docs/setup/mac' },
+            { label: 'Linux Setup Guide', url: 'https://code.visualstudio.com/docs/setup/linux' },
+          ],
+        },
+        {
+          icon: <Puzzle size={24} />,
+          title: 'Extensions & Marketplace',
+          links: [
+            { label: 'VS Code Marketplace', url: 'https://marketplace.visualstudio.com/vscode' },
+            { label: 'Prettier Formatter', url: 'https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode' },
+            { label: 'ESLint Extension', url: 'https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint' },
+            { label: 'GitLens Extension', url: 'https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens' },
+          ],
+        },
+        {
+          icon: <Keyboard size={24} />,
+          title: 'Keyboard Cheat Sheets',
+          links: [
+            { label: 'Windows Shortcuts PDF', url: 'https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf' },
+            { label: 'macOS Shortcuts PDF', url: 'https://code.visualstudio.com/shortcuts/keyboard-shortcuts-macos.pdf' },
+            { label: 'Linux Shortcuts PDF', url: 'https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf' },
+            { label: 'VS Code Tips & Tricks', url: 'https://code.visualstudio.com/docs/getstarted/tips-and-tricks' },
+          ],
+        },
+      ]}
+    />
+  );
+}

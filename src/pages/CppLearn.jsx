@@ -1,14 +1,124 @@
-import React from 'react';
-import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
-import { Link, NavLink } from 'react-router-dom';
-const fe = NavLink;
-import Footer from '../components/Footer';
-import { Bl, Ie, Vf, Wa, g3, h3, ta , $a } from '../components/Icons';
+import { BookOpen, Cpu, Gauge, Layers, Terminal, Video } from 'lucide-react';
+import LanguagePageLayout from '../components/LanguagePageLayout';
+import { CppIcon } from '../components/BrandIcons';
 
-const b = React;
-const ae = Link;
-const wt = Footer;
-const l = { jsx, jsxs, Fragment };
-const G3=[{icon:l.jsx(Ie,{}),name:"Windows",desc:"Install C++ on Windows 10/11",color:"#0078d4"},{icon:l.jsx(Ie,{}),name:"macOS",desc:"Install C++ on macOS",color:"#000000"},{icon:l.jsx(Ie,{}),name:"Linux",desc:"Install C++ on Linux",color:"#fcc624"}];function X3(){const c=b.useRef(null),d=b.useRef([]),h=b.useRef([]),u=b.useRef([]),v=b.useRef([]),[p,S]=b.useState(null),[A,y]=b.useState(!1),f=()=>y(!A);b.useEffect(()=>{const m="Master C++";let C=0,T;c.current&&(c.current.querySelector("h1").textContent="");const O=()=>{c.current&&C<m.length&&(c.current.querySelector("h1").textContent+=m.charAt(C),C++,T=setTimeout(O,100))};return T=setTimeout(O,500),()=>clearTimeout(T)},[]),b.useEffect(()=>{const m=new IntersectionObserver(C=>{C.forEach(T=>{T.isIntersecting&&(T.target.style.opacity="1",T.target.style.transform="translateY(0)")})},{threshold:.1});return d.current.forEach(C=>{C&&(C.style.opacity="0",C.style.transform="translateY(30px)",C.style.transition="opacity 0.8s ease, transform 0.8s ease",m.observe(C))}),()=>m.disconnect()},[]);const N=m=>S(m);return l.jsxs("div",{className:"cpp-learn-page",children:[l.jsx("nav",{className:"navbar",children:l.jsxs("div",{className:"nav-container",children:[l.jsx("div",{className:"nav-logo",children:l.jsx(ae,{to:"/",children:"CodeLearners"})}),l.jsxs("ul",{className:`nav-menu ${A?"active":""}`,children:[l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/",className:"nav-link",onClick:()=>y(!1),end:!0,children:"Home"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/cards",className:"nav-link",onClick:()=>y(!1),children:"Coding"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/about",className:"nav-link",onClick:()=>y(!1),children:"About"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/contact",className:"nav-link",onClick:()=>y(!1),children:"Contact"})})]}),l.jsxs("div",{className:`hamburger ${A?"active":""}`,onClick:f,children:[l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"})]})]})}),l.jsxs("header",{className:"hero-section",children:[l.jsxs("div",{className:"hero-content",ref:c,children:[l.jsx("img",{src:"https://upload.wikimedia.org/wikipedia/commons/1/18/ISO_C%2B%2B_Logo.svg",alt:"C++ Logo",className:"hero-logo"}),l.jsx("h1",{children:"Master C++"}),l.jsxs("p",{className:"hero-subtitle",children:["Your journey to becoming a C++ pro starts here.",l.jsx("br",{}),"Interactive guides, animated learning, and a roadmap to real-world skills."]}),l.jsx("a",{href:"#platform-select",className:"cta-btn",children:"Start Learning"})]}),l.jsx("div",{className:"hero-bg-anim","aria-hidden":"true"})]}),l.jsx("section",{id:"platform-select",className:"platform-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",ref:m=>d.current[8]=m,children:"Choose Your Platform"}),l.jsx("p",{className:"section-subtitle animate-fade-in-delay",ref:m=>d.current[9]=m,children:"Select your operating system to get personalized installation instructions"}),l.jsx("div",{className:"platform-grid",children:G3.map((m,C)=>l.jsxs("div",{className:`platform-card animate-fade-in-delay ${p===m.name?"selected":""}`,ref:T=>h.current[C]=T,onClick:()=>N(m.name),children:[l.jsx("div",{className:"platform-icon",style:{color:m.color},children:m.icon}),l.jsx("h3",{children:m.name}),l.jsx("p",{children:m.desc}),l.jsx("div",{className:"platform-select-btn",children:p===m.name?"Selected ✓":"Select Platform"})]},m.name))})]})}),l.jsxs("section",{id:"install-guides",className:"install-guides-section",style:{display:p?"block":"none"},children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Install C++"}),l.jsxs("div",{id:"guide-windows",className:"os-guide",style:{display:p==="Windows"?"block":"none",animation:p==="Windows"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install C++ on Windows"}),l.jsxs("ol",{className:"install-steps",children:[l.jsxs("li",{children:["Download and install ",l.jsx("a",{href:"https://visualstudio.microsoft.com/visual-cpp-build-tools/",target:"_blank",rel:"noopener",children:"Visual Studio Build Tools"})," or ",l.jsx("a",{href:"https://www.mingw-w64.org/",target:"_blank",rel:"noopener",children:"MinGW-w64"}),"."]}),l.jsx("li",{children:'For Visual Studio: Select "Desktop development with C++" workload.'}),l.jsxs("li",{children:["For MinGW: Add ",l.jsx("code",{children:"bin"})," folder to your PATH environment variable."]}),l.jsxs("li",{children:["Open ",l.jsx("b",{children:"Command Prompt"})," and run ",l.jsx("code",{children:"g++ --version"})," or ",l.jsx("code",{children:"cl"})," to verify installation."]}),l.jsxs("li",{children:["Write your first C++ program in ",l.jsx("code",{children:"hello.cpp"})," and compile with ",l.jsx("code",{children:"g++ hello.cpp -o hello.exe"}),"."]}),l.jsxs("li",{children:["Run ",l.jsx("code",{children:"hello.exe"})," to see the output."]})]}),l.jsx("img",{src:"https://code.visualstudio.com/assets/docs/languages/cpp/cpp.png",alt:"C++ Windows Installer",className:"install-img"}),l.jsx("a",{href:"https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170",target:"_blank",rel:"noopener",className:"resource-link",children:"Microsoft Docs: C++ on Windows"})]}),l.jsxs("div",{id:"guide-macos",className:"os-guide",style:{display:p==="macOS"?"block":"none",animation:p==="macOS"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install C++ on macOS"}),l.jsxs("ol",{className:"install-steps",children:[l.jsxs("li",{children:["Open ",l.jsx("b",{children:"Terminal"})," and run ",l.jsx("code",{children:"xcode-select --install"})," to install Xcode Command Line Tools."]}),l.jsxs("li",{children:["Alternatively, install ",l.jsx("a",{href:"https://brew.sh/",target:"_blank",rel:"noopener",children:"Homebrew"})," and run ",l.jsx("code",{children:"brew install gcc"}),"."]}),l.jsxs("li",{children:["Verify installation with ",l.jsx("code",{children:"g++ --version"}),"."]}),l.jsxs("li",{children:["Write your first C++ program in ",l.jsx("code",{children:"hello.cpp"})," and compile with ",l.jsx("code",{children:"g++ hello.cpp -o hello"}),"."]}),l.jsxs("li",{children:["Run ",l.jsx("code",{children:"./hello"})," to see the output."]})]}),l.jsx("img",{src:"https://developer.apple.com/assets/elements/icons/xcode/xcode-128x128_2x.png",alt:"C++ macOS Installer",className:"install-img"}),l.jsx("a",{href:"https://developer.apple.com/documentation/xcode/",target:"_blank",rel:"noopener",className:"resource-link",children:"Apple Docs: Xcode"})]}),l.jsxs("div",{id:"guide-linux",className:"os-guide",style:{display:p==="Linux"?"block":"none",animation:p==="Linux"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install C++ on Linux"}),l.jsxs("ol",{className:"install-steps",children:[l.jsx("li",{children:"Open Terminal."}),l.jsxs("li",{children:["For Ubuntu/Debian: ",l.jsx("code",{children:"sudo apt update && sudo apt install g++"})]}),l.jsxs("li",{children:["For Fedora: ",l.jsx("code",{children:"sudo dnf install gcc-c++"})]}),l.jsxs("li",{children:["For Arch: ",l.jsx("code",{children:"sudo pacman -S gcc"})]}),l.jsxs("li",{children:["Verify installation with ",l.jsx("code",{children:"g++ --version"}),"."]}),l.jsxs("li",{children:["Write your first C++ program in ",l.jsx("code",{children:"hello.cpp"})," and compile with ",l.jsx("code",{children:"g++ hello.cpp -o hello"}),"."]}),l.jsxs("li",{children:["Run ",l.jsx("code",{children:"./hello"})," to see the output."]})]}),l.jsx("img",{src:"https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg",alt:"C++ Linux Installer",className:"install-img"}),l.jsx("a",{href:"https://gcc.gnu.org/install/",target:"_blank",rel:"noopener",className:"resource-link",children:"GCC Docs: C++ on Linux"})]})]}),l.jsx("section",{className:"libraries-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",ref:m=>d.current[11]=m,children:"Popular C++ Libraries"}),l.jsx("div",{className:"libraries-grid",children:[{icon:l.jsx(Bl,{style:{color:"#00599c"}}),name:"Boost",desc:"Peer-reviewed portable C++ source libraries",features:["Algorithms","Containers","Utilities"]},{icon:l.jsx(Vf,{style:{color:"#00599c"}}),name:"SQLite",desc:"C++ database engine",features:["Embedded","Zero-Config","Reliable"]},{icon:l.jsx(g3,{style:{color:"#00599c"}}),name:"Qt",desc:"Cross-platform GUI framework",features:["GUI","Cross-platform","Widgets"]},{icon:l.jsx(ta,{style:{color:"#00599c"}}),name:"OpenCV",desc:"Computer vision and image processing",features:["Vision","AI","Image Processing"]},{icon:l.jsx($a,{style:{color:"#00599c"}}),name:"CMake",desc:"Build system generator",features:["Cross-platform","Automation","Integration"]},{icon:l.jsx(Wa,{style:{color:"#00599c"}}),name:"Catch2",desc:"Unit testing framework",features:["Testing","TDD","Header-only"]}].map((m,C)=>l.jsxs("div",{className:"library-card animate-fade-in-delay",ref:T=>u.current[C]=T,children:[l.jsx("div",{className:"library-icon",children:m.icon}),l.jsx("h3",{children:m.name}),l.jsx("p",{children:m.desc}),l.jsx("div",{className:"library-features",children:m.features.map((T,O)=>l.jsx("span",{children:T},O))})]},m.name))})]})}),l.jsx("section",{className:"resources-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",ref:m=>d.current[12]=m,children:"Learning Resources"}),l.jsx("div",{className:"resources-grid",children:[{icon:l.jsx(Wa,{style:{color:"#4fc3f7"}}),name:"C++ Reference",desc:"Comprehensive documentation and tutorials",links:[{href:"https://en.cppreference.com/w/",text:"cppreference.com"},{href:"https://www.learncpp.com/",text:"LearnCpp.com"},{href:"https://isocpp.org/",text:"ISO C++"}]},{icon:l.jsx(Ie,{style:{color:"#4fc3f7"}}),name:"Online Courses",desc:"In-depth tutorials and courses",links:[{href:"https://www.udemy.com/topic/c-plus-plus/",text:"Udemy C++ Courses"},{href:"https://www.coursera.org/courses?query=c%2B%2B",text:"Coursera"},{href:"https://www.codecademy.com/learn/learn-c-plus-plus",text:"Codecademy"}]},{icon:l.jsx(ta,{style:{color:"#4fc3f7"}}),name:"YouTube Channels",desc:"Top C++ educators on YouTube",links:[{href:"https://www.youtube.com/user/thenewboston",text:"thenewboston"},{href:"https://www.youtube.com/c/CalebCurry",text:"Caleb Curry"},{href:"https://www.youtube.com/c/ProgrammingKnowledge",text:"ProgrammingKnowledge"}]},{icon:l.jsx($a,{style:{color:"#4fc3f7"}}),name:"Practice Projects",desc:"Sharpen your C++ skills with real projects",links:[{href:"https://github.com/fffaraz/awesome-cpp",text:"Awesome C++"},{href:"https://github.com/codecrafters-io/build-your-own-x",text:"Build Your Own X"},{href:"https://exercism.org/tracks/cpp",text:"Exercism C++"}]}].map((m,C)=>l.jsxs("div",{className:"resource-card animate-fade-in-delay",ref:T=>v.current[C]=T,children:[l.jsx("div",{className:"resource-icon",children:m.icon}),l.jsx("h3",{children:m.name}),l.jsx("p",{children:m.desc}),l.jsx("ul",{children:m.links.map((T,O)=>l.jsx("li",{children:l.jsx("a",{href:T.href,target:"_blank",rel:"noopener",children:T.text})},O))})]},m.name))})]})}),l.jsx(wt,{})]})}
+export default function CppLearn() {
+  return (
+    <LanguagePageLayout
+      badge="Language Academy"
+      title="Master"
+      gradientTitle="C++"
+      subtitle="Install GCC, Clang, or MSVC properly on your OS, compile modern C++20 code, and master STL, memory, and performance."
+      heroIcon={<CppIcon size={64} style={{ color: '#60a5fa' }} />}
+      stackTags={['C++17 / C++20', 'GCC / Clang / MSVC', 'STL Containers', 'CMake', 'Algorithms']}
+      osGuides={{
+        windows: {
+          heading: 'Install C++ Compiler on Windows 10 / 11',
+          officialLabel: 'MinGW-w64 / MSYS2',
+          officialUrl: 'https://www.mingw-w64.org/',
+          steps: [
+            'Install MSYS2 via winget (recommended for clean g++ + gdb) OR install Visual Studio Build Tools for MSVC.',
+            'Inside MSYS2 UCRT64 terminal, install the mingw-w64-ucrt-x86_64-gcc toolchain and add C:\\msys64\\ucrt64\\bin to Windows PATH.',
+            'Verify in a new PowerShell window by running g++ --version.',
+          ],
+          commandTitle: 'PowerShell + MSYS2 UCRT64',
+          command: `winget install MSYS2.MSYS2\n# Then inside MSYS2 UCRT64 terminal:\npacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain\ng++ --version`,
+        },
+        macos: {
+          heading: 'Install C++ Tools on macOS',
+          officialLabel: 'Apple Xcode CLI Tools',
+          officialUrl: 'https://developer.apple.com/documentation/xcode/',
+          steps: [
+            'Open Terminal and install Apple Command Line Tools, which includes Apple Clang (clang++).',
+            'Optionally install GNU GCC or CMake via Homebrew if a project specifically requires g++.',
+            'Verify your compiler with clang++ --version.',
+          ],
+          commandTitle: 'macOS Terminal',
+          command: `xcode-select --install\nclang++ --version`,
+        },
+        linux: {
+          heading: 'Install C++ Compiler on Linux',
+          officialLabel: 'GCC Official Docs',
+          officialUrl: 'https://gcc.gnu.org/install/',
+          steps: [
+            'Install the build-essential package (includes g++, gcc, and make) plus gdb for debugging.',
+            'Compile any C++ file with -std=c++20 -Wall -Wextra flags enabled for clean warnings.',
+            'Verify with g++ --version.',
+          ],
+          commandTitle: 'Ubuntu / Debian Terminal',
+          command: `sudo apt update\nsudo apt install -y build-essential gdb cmake\ng++ --version`,
+        },
+      }}
+      starterCode={{
+        heading: 'Compile & Run Your First C++20 Program',
+        subtitle: 'Save as main.cpp, then run: g++ -std=c++20 main.cpp -o main && ./main',
+        filename: 'main.cpp',
+        language: 'cpp',
+        code: `#include <iostream>
+#include <vector>
+#include <string>
 
-export default X3;
+int main() {
+    std::vector<std::string> skills = {"Pointers", "STL Vectors", "Algorithms"};
+    for (const auto& skill : skills) {
+        std::cout << "Mastering: " << skill << "\\n";
+    }
+    return 0;
+}`,
+      }}
+      librariesTitle="Core C++ Ecosystem & Tooling"
+      libraries={[
+        {
+          icon: <Layers size={24} />,
+          name: 'C++ Standard Library (STL)',
+          desc: 'Battle-tested containers (vector, unordered_map), iterators, and fast sorting algorithms.',
+          tags: ['std::vector', 'Algorithms', 'Smart Pointers'],
+        },
+        {
+          icon: <Gauge size={24} />,
+          name: 'CMake & Ninja',
+          desc: 'Cross-platform build system standard used across C++ libraries, games, and engines.',
+          tags: ['Build System', 'Cross-Platform', 'Targets'],
+        },
+        {
+          icon: <Cpu size={24} />,
+          name: 'Boost & Modern Frameworks',
+          desc: 'High-performance networking (Asio), math, and real-time graphics libraries.',
+          tags: ['Systems', 'Game Dev', 'Low Latency'],
+        },
+      ]}
+      resources={[
+        {
+          icon: <BookOpen size={24} />,
+          title: 'Best C++ References',
+          links: [
+            { label: 'LearnCpp.com (Best Beginner Guide)', url: 'https://www.learncpp.com/' },
+            { label: 'cppreference.com', url: 'https://en.cppreference.com/w/' },
+            { label: 'ISO C++ Foundation', url: 'https://isocpp.org/' },
+            { label: 'Visual Studio Build Tools', url: 'https://visualstudio.microsoft.com/visual-cpp-build-tools/' },
+          ],
+        },
+        {
+          icon: <Terminal size={24} />,
+          title: 'Projects & Practice',
+          links: [
+            { label: 'Exercism C++ Track', url: 'https://exercism.org/tracks/cpp' },
+            { label: 'Build Your Own X', url: 'https://github.com/codecrafters-io/build-your-own-x' },
+            { label: 'Awesome C++ List', url: 'https://github.com/fffaraz/awesome-cpp' },
+            { label: 'Codecademy C++', url: 'https://www.codecademy.com/learn/learn-c-plus-plus' },
+          ],
+        },
+        {
+          icon: <Video size={24} />,
+          title: 'Recommended Video Series',
+          links: [
+            { label: 'The Cherno (C++ Series)', url: 'https://www.youtube.com/@TheCherno' },
+            { label: 'Caleb Curry C++', url: 'https://www.youtube.com/c/CalebCurry' },
+            { label: 'ProgrammingKnowledge', url: 'https://www.youtube.com/c/ProgrammingKnowledge' },
+            { label: 'Coursera C++ Courses', url: 'https://www.coursera.org/courses?query=c%2B%2B' },
+          ],
+        },
+      ]}
+    />
+  );
+}

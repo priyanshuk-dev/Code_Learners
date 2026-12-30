@@ -1,14 +1,117 @@
-import React from 'react';
-import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
-import { Link, NavLink } from 'react-router-dom';
-const fe = NavLink;
-import Footer from '../components/Footer';
-import { Ie, Vf, Wa, c3, h3, qf, ta, u3 , $a } from '../components/Icons';
+import { BookOpen, Cpu, Database, Globe, Sparkles, Terminal, Video } from 'lucide-react';
+import LanguagePageLayout from '../components/LanguagePageLayout';
+import { PythonIcon } from '../components/BrandIcons';
 
-const b = React;
-const ae = Link;
-const wt = Footer;
-const l = { jsx, jsxs, Fragment };
-const H3=[{icon:l.jsx(Ie,{}),name:"Windows",desc:"Install Python on Windows 10/11",color:"#0078d4"},{icon:l.jsx(Ie,{}),name:"macOS",desc:"Install Python on macOS",color:"#000000"},{icon:l.jsx(Ie,{}),name:"Linux",desc:"Install Python on Linux",color:"#fcc624"}],U3=()=>{const c=b.useRef(null);b.useRef(null);const d=b.useRef(null),h=b.useRef([]),u=b.useRef([]);b.useRef([]);const v=b.useRef([]),p=b.useRef([]),[S,A]=b.useState(null),[y,f]=b.useState(0);b.useEffect(()=>{const O="Learn Python";let Y=0;const D=()=>{d.current&&Y<O.length&&(d.current.textContent+=O.charAt(Y),Y++,setTimeout(D,100))};setTimeout(D,500)},[]),b.useEffect(()=>{const O=new IntersectionObserver(Y=>{Y.forEach(D=>{D.isIntersecting&&(D.target.style.opacity="1",D.target.style.transform="translateY(0)")})},{threshold:.1});return h.current.forEach(Y=>{Y&&(Y.style.opacity="0",Y.style.transform="translateY(30px)",Y.style.transition="opacity 0.8s ease, transform 0.8s ease",O.observe(Y))}),()=>O.disconnect()},[]);const N=O=>{A(O)},[m,C]=b.useState(!1),T=()=>{C(!m)};return l.jsxs("div",{className:"python-learn-page",children:[l.jsx("nav",{className:"navbar",children:l.jsxs("div",{className:"nav-container",children:[l.jsx("div",{className:"nav-logo",children:l.jsx(ae,{to:"/",children:"CodeLearners"})}),l.jsxs("ul",{className:`nav-menu ${m?"active":""}`,children:[l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/",className:"nav-link",onClick:()=>C(!1),end:!0,children:"Home"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/cards",className:"nav-link",onClick:()=>C(!1),children:"Learn"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/about",className:"nav-link",onClick:()=>C(!1),children:"About"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/contact",className:"nav-link",onClick:()=>C(!1),children:"Contact"})})]}),l.jsxs("div",{className:`hamburger ${m?"active":""}`,onClick:T,children:[l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"})]})]})}),l.jsxs("header",{className:"hero-section",children:[l.jsxs("div",{className:"hero-content",ref:c,children:[l.jsx("img",{src:"https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg",alt:"Python Logo",className:"hero-logo"}),l.jsx("h1",{children:"Learn Python"}),l.jsxs("p",{className:"hero-subtitle",children:["Get Python working on your computer and start coding.",l.jsx("br",{}),"Simple guides that actually work."]}),l.jsx("a",{href:"#platform-select",className:"cta-btn",children:"Get Started"})]}),l.jsx("div",{className:"hero-bg-anim","aria-hidden":"true"})]}),l.jsx("section",{id:"platform-select",className:"platform-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",ref:O=>h.current[8]=O,children:"Pick Your System"}),l.jsx("p",{className:"section-subtitle animate-fade-in-delay",ref:O=>h.current[9]=O,children:"Choose your operating system to get the right installation steps"}),l.jsx("div",{className:"platform-grid",children:H3.map((O,Y)=>l.jsxs("div",{className:`platform-card animate-fade-in-delay ${S===O.name?"selected":""}`,ref:D=>u.current[Y]=D,onClick:()=>N(O.name),children:[l.jsx("div",{className:"platform-icon",style:{color:O.color},children:O.icon}),l.jsx("h3",{children:O.name}),l.jsx("p",{children:O.desc}),l.jsx("div",{className:"platform-select-btn",children:S===O.name?"Selected ✓":"Select Platform"})]},O.name))})]})}),l.jsxs("section",{id:"install-guides",className:"install-guides-section",style:{display:S?"block":"none"},children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Install Python"}),l.jsxs("div",{id:"guide-windows",className:"os-guide",style:{display:S==="Windows"?"block":"none",animation:S==="Windows"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install Python on Windows"}),l.jsxs("ol",{className:"install-steps",children:[l.jsxs("li",{children:["Go to ",l.jsx("a",{href:"https://www.python.org/downloads/",target:"_blank",rel:"noopener",children:"python.org"})," and download the latest version."]}),l.jsxs("li",{children:["Run the installer. ",l.jsx("b",{children:"Important:"}),' Check "Add Python to PATH" before clicking Install.']}),l.jsx("li",{children:"Click Install Now and wait for it to finish."}),l.jsxs("li",{children:[l.jsx("b",{children:"Test it:"})," Open Command Prompt and type ",l.jsx("code",{children:"python --version"})]}),l.jsx("li",{children:"If you see a version number, you're good to go!"}),l.jsxs("li",{children:["Try running Python by typing ",l.jsx("code",{children:"python"})," in Command Prompt."]})]}),l.jsx("img",{src:"https://docs.python.org/3/_images/win_installer.png",alt:"Python Windows Installer",className:"install-img"}),l.jsx("a",{href:"https://docs.python.org/3/using/windows.html",target:"_blank",rel:"noopener",className:"resource-link",children:"Official Windows Guide"})]}),l.jsxs("div",{id:"guide-macos",className:"os-guide",style:{display:S==="macOS"?"block":"none",animation:S==="macOS"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install Python on macOS"}),l.jsxs("ol",{className:"install-steps",children:[l.jsxs("li",{children:["Open Terminal and run ",l.jsx("code",{children:"brew install python"})," (you'll need ",l.jsx("a",{href:"https://brew.sh/",target:"_blank",rel:"noopener",children:"Homebrew"})," first)."]}),l.jsxs("li",{children:["Or download from ",l.jsx("a",{href:"https://www.python.org/downloads/",target:"_blank",rel:"noopener",children:"python.org"})," and run the installer."]}),l.jsxs("li",{children:[l.jsx("b",{children:"Test it:"})," In Terminal, run ",l.jsx("code",{children:"python3 --version"})]}),l.jsxs("li",{children:["Try running Python by typing ",l.jsx("code",{children:"python3"})," in Terminal."]}),l.jsxs("li",{children:["You should see the Python prompt (>>>). Type ",l.jsx("code",{children:"exit()"})," to quit."]})]}),l.jsx("img",{src:"https://docs.python.org/3/_images/mac_installer.png",alt:"Python Mac Installer",className:"install-img"}),l.jsx("a",{href:"https://docs.python.org/3/using/mac.html",target:"_blank",rel:"noopener",className:"resource-link",children:"Official Mac Guide"})]}),l.jsxs("div",{id:"guide-linux",className:"os-guide",style:{display:S==="Linux"?"block":"none",animation:S==="Linux"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install Python on Linux"}),l.jsxs("ol",{className:"install-steps",children:[l.jsx("li",{children:"Open Terminal."}),l.jsxs("li",{children:["Ubuntu/Debian: ",l.jsx("code",{children:"sudo apt update && sudo apt install python3 python3-pip"})]}),l.jsxs("li",{children:["Fedora: ",l.jsx("code",{children:"sudo dnf install python3 python3-pip"})]}),l.jsxs("li",{children:["Arch: ",l.jsx("code",{children:"sudo pacman -S python python-pip"})]}),l.jsxs("li",{children:[l.jsx("b",{children:"Test it:"})," Run ",l.jsx("code",{children:"python3 --version"})]}),l.jsxs("li",{children:["Try running Python by typing ",l.jsx("code",{children:"python3"})," in Terminal."]})]}),l.jsx("img",{src:"https://docs.python.org/3/_images/linux_installer.png",alt:"Python Linux Installer",className:"install-img"}),l.jsx("a",{href:"https://docs.python.org/3/using/unix.html",target:"_blank",rel:"noopener",className:"resource-link",children:"Official Linux Guide"})]})]}),l.jsx("section",{className:"libraries-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",ref:O=>h.current[11]=O,children:"Useful Python Libraries"}),l.jsx("div",{className:"libraries-grid",children:[{icon:l.jsx(Vf,{}),name:"NumPy",desc:"Math and arrays",features:["Arrays","Math","Linear Algebra"]},{icon:l.jsx(u3,{}),name:"Pandas",desc:"Data analysis",features:["DataFrames","CSV/Excel","Stats"]},{icon:l.jsx(c3,{}),name:"Scikit-learn",desc:"Machine learning",features:["Classification","Regression","Clustering"]},{icon:l.jsx(qf,{}),name:"TensorFlow",desc:"Deep learning",features:["Neural Networks","GPU","Production"]},{icon:l.jsx(Ie,{}),name:"Django",desc:"Web framework",features:["Admin","ORM","Security"]},{icon:l.jsx(ta,{}),name:"Flask",desc:"Light web framework",features:["Simple","Flexible","APIs"]}].map((O,Y)=>l.jsxs("div",{className:"library-card animate-fade-in-delay",ref:D=>v.current[Y]=D,children:[l.jsx("div",{className:"library-icon",children:O.icon}),l.jsx("h3",{children:O.name}),l.jsx("p",{children:O.desc}),l.jsx("div",{className:"library-features",children:O.features.map((D,B)=>l.jsx("span",{children:D},B))})]},O.name))})]})}),l.jsx("section",{className:"resources-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",ref:O=>h.current[12]=O,children:"Learning Resources"}),l.jsx("div",{className:"resources-grid",children:[{icon:l.jsx(Wa,{style:{color:"#4fc3f7"}}),name:"Python Documentation",desc:"Official docs and tutorials",links:[{href:"https://docs.python.org/3/tutorial/",text:"Python Tutorial"},{href:"https://docs.python.org/3/library/",text:"Standard Library"},{href:"https://docs.python.org/3/reference/",text:"Language Reference"}]},{icon:l.jsx(Ie,{style:{color:"#4fc3f7"}}),name:"Online Courses",desc:"Free and paid Python courses",links:[{href:"https://www.udemy.com/topic/python/",text:"Udemy Python Courses"},{href:"https://www.coursera.org/courses?query=python",text:"Coursera Python"},{href:"https://www.codecademy.com/learn/learn-python-3",text:"Codecademy Python"}]},{icon:l.jsx(ta,{style:{color:"#4fc3f7"}}),name:"YouTube Channels",desc:"Top Python educators on YouTube",links:[{href:"https://www.youtube.com/c/Coreyms",text:"Corey Schafer"},{href:"https://www.youtube.com/c/TechWithTim",text:"Tech With Tim"},{href:"https://www.youtube.com/c/ProgrammingKnowledge",text:"ProgrammingKnowledge"}]},{icon:l.jsx($a,{style:{color:"#4fc3f7"}}),name:"Practice & Projects",desc:"Sharpen your Python skills",links:[{href:"https://github.com/vinta/awesome-python",text:"Awesome Python"},{href:"https://exercism.org/tracks/python",text:"Exercism Python"},{href:"https://www.hackerrank.com/domains/python",text:"HackerRank Python"}]}].map((O,Y)=>l.jsxs("div",{className:"resource-card animate-fade-in-delay",ref:D=>p.current[Y]=D,children:[l.jsx("div",{className:"resource-icon",children:O.icon}),l.jsx("h3",{children:O.name}),l.jsx("p",{children:O.desc}),l.jsx("ul",{children:O.links.map((D,B)=>l.jsx("li",{children:l.jsx("a",{href:D.href,target:"_blank",rel:"noopener",children:D.text})},B))})]},O.name))})]})}),l.jsx(wt,{})]})}
+export default function PythonLearn() {
+  return (
+    <LanguagePageLayout
+      badge="Language Academy"
+      title="Learn"
+      gradientTitle="Python"
+      subtitle="Install Python cleanly on Windows, macOS, or Linux, run your first script in minutes, and explore web, automation, and AI libraries."
+      heroIcon={<PythonIcon size={64} style={{ color: '#38bdf8' }} />}
+      stackTags={['Python 3.12+', 'pip & venv', 'Flask / FastAPI', 'Pandas & PyTorch', 'Automation']}
+      osGuides={{
+        windows: {
+          heading: 'Install Python on Windows 10 / 11',
+          officialLabel: 'Download from python.org',
+          officialUrl: 'https://www.python.org/downloads/',
+          steps: [
+            'Open the official python.org downloads page or install in one command using winget below.',
+            'If using the GUI installer, check "Add python.exe to PATH" on the first screen before clicking Install Now.',
+            'Open PowerShell or Command Prompt and verify the installation with python --version.',
+          ],
+          commandTitle: 'PowerShell (winget)',
+          command: `winget install Python.Python.3.12\npython --version\npip --version`,
+        },
+        macos: {
+          heading: 'Install Python on macOS',
+          officialLabel: 'macOS Python Docs',
+          officialUrl: 'https://docs.python.org/3/using/mac.html',
+          steps: [
+            'Install Homebrew (if not already installed) or download the official Universal2 macOS installer from python.org.',
+            'Run brew install python in Terminal so python3 and pip3 stay cleanly updated.',
+            'Verify everything works by running python3 --version.',
+          ],
+          commandTitle: 'macOS Terminal (Homebrew)',
+          command: `brew install python\npython3 --version\npip3 --version`,
+        },
+        linux: {
+          heading: 'Install Python on Linux',
+          officialLabel: 'Linux Python Docs',
+          officialUrl: 'https://docs.python.org/3/using/unix.html',
+          steps: [
+            'Most Linux distros ship Python 3 pre-installed. Update your package index and install pip + venv support.',
+            'Always create isolated virtual environments with python3 -m venv .venv per project.',
+            'Verify your setup with python3 --version.',
+          ],
+          commandTitle: 'Ubuntu / Debian Terminal',
+          command: `sudo apt update\nsudo apt install -y python3 python3-pip python3-venv\npython3 --version`,
+        },
+      }}
+      starterCode={{
+        heading: 'Your First Python Program',
+        subtitle: 'Create a virtual environment, save this file as hello.py, and run python hello.py.',
+        filename: 'hello.py',
+        language: 'python',
+        code: `languages = ["Python", "JavaScript", "C++"]
 
-export default U3;
+for index, lang in enumerate(languages, start=1):
+    print(f"{index}. Learning {lang} step by step")`,
+      }}
+      librariesTitle="Essential Python Libraries"
+      libraries={[
+        {
+          icon: <Globe size={24} />,
+          name: 'Flask & FastAPI',
+          desc: 'Lightweight and high-performance web frameworks for building REST APIs and backends.',
+          tags: ['Web APIs', 'Routing', 'JSON'],
+        },
+        {
+          icon: <Database size={24} />,
+          name: 'Pandas & NumPy',
+          desc: 'Fast tabular data analysis, CSV/Excel processing, and numerical computing.',
+          tags: ['DataFrames', 'Vectors', 'Analytics'],
+        },
+        {
+          icon: <Cpu size={24} />,
+          name: 'PyTorch & Scikit-learn',
+          desc: 'Train machine learning models and deep neural networks with clean Python APIs.',
+          tags: ['AI / ML', 'Tensors', 'Models'],
+        },
+      ]}
+      resources={[
+        {
+          icon: <BookOpen size={24} />,
+          title: 'Official Docs & Tutorials',
+          links: [
+            { label: 'Official Python Tutorial', url: 'https://docs.python.org/3/tutorial/' },
+            { label: 'Python Standard Library', url: 'https://docs.python.org/3/library/' },
+            { label: 'Codecademy Python 3', url: 'https://www.codecademy.com/learn/learn-python-3' },
+            { label: 'Awesome Python Directory', url: 'https://github.com/vinta/awesome-python' },
+          ],
+        },
+        {
+          icon: <Terminal size={24} />,
+          title: 'Interactive Practice',
+          links: [
+            { label: 'Exercism Python Track', url: 'https://exercism.org/tracks/python' },
+            { label: 'HackerRank Python', url: 'https://www.hackerrank.com/domains/python' },
+            { label: 'Coursera Python Courses', url: 'https://www.coursera.org/courses?query=python' },
+            { label: 'Udemy Python Topics', url: 'https://www.udemy.com/topic/python/' },
+          ],
+        },
+        {
+          icon: <Video size={24} />,
+          title: 'Recommended Channels',
+          links: [
+            { label: 'Corey Schafer', url: 'https://www.youtube.com/c/Coreyms' },
+            { label: 'Tech With Tim', url: 'https://www.youtube.com/c/TechWithTim' },
+            { label: 'ProgrammingKnowledge', url: 'https://www.youtube.com/c/ProgrammingKnowledge' },
+            { label: 'Python Reference', url: 'https://docs.python.org/3/reference/' },
+          ],
+        },
+      ]}
+    />
+  );
+}

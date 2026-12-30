@@ -1,15 +1,276 @@
-import React from 'react';
-import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
-import { Link, NavLink } from 'react-router-dom';
-const fe = NavLink;
-import Footer from '../components/Footer';
-import { Bl, Gr, Ie, Xr, h3, hs, qf, ta, x3 } from '../components/Icons';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  Brain,
+  Cloud,
+  Code2,
+  Cpu,
+  Layers,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Zap,
+} from 'lucide-react';
+import TiltCard from '../components/TiltCard';
+import CodeBlock from '../components/CodeBlock';
+import { PythonIcon, JavaScriptIcon, CppIcon, VsCodeIcon } from '../components/BrandIcons';
 
-const b = React;
-const ae = Link;
-const wt = Footer;
-const l = { jsx, jsxs, Fragment };
+const HERO_TRACKS = [
+  {
+    icon: <Code2 size={24} />,
+    label: 'Web Dev',
+    desc: 'HTML, CSS, React & Node.js full-stack engineering.',
+    href: '/web-development',
+  },
+  {
+    icon: <Smartphone size={24} />,
+    label: 'Mobile Apps',
+    desc: 'iOS, Android, React Native & Flutter apps.',
+    href: '/mobile-apps',
+  },
+  {
+    icon: <Cloud size={24} />,
+    label: 'Cloud Stuff',
+    desc: 'AWS, Docker, Kubernetes & scalable infrastructure.',
+    href: '/cloud-computing',
+  },
+  {
+    icon: <Brain size={24} />,
+    label: 'AI & ML',
+    desc: 'Python, PyTorch, neural networks & data science.',
+    href: '/ai-ml',
+  },
+];
 
-const C3=[{icon:l.jsx(Ie,{}),label:"Web Dev",href:"/web-development"},{icon:l.jsx(hs,{}),label:"Mobile Apps",href:"/mobile-apps"},{icon:l.jsx(Gr,{}),label:"Cloud Stuff",href:"/cloud-computing"},{icon:l.jsx(qf,{}),label:"AI & ML",href:"/ai-ml"}],w3=[{icon:l.jsx(ta,{}),title:"Quick & Smooth",desc:"Pages load fast and everything just works. No waiting around."},{icon:l.jsx(Xr,{}),title:"Safe & Sound",desc:"Your data stays private. We don't mess around with security."},{icon:l.jsx(x3,{}),title:"Looks Good",desc:"Clean design that works on phones, tablets, whatever you're using."},{icon:l.jsx(Bl,{}),title:"Easy to Use",desc:"Simple setup, no complicated stuff. Just install and go."}],E3=[{target:127,label:"Projects Done"},{target:23,label:"Happy Students"},{target:847,label:"Hours Coding"},{target:3,label:"Years Teaching"}];function z3(c,d){let h;return function(...v){const p=()=>{clearTimeout(h),c(...v)};clearTimeout(h),h=setTimeout(p,d)}}function M3(){const c=b.useRef([]),[d,h]=b.useState(!1),u=()=>{h(!d)};return b.useEffect(()=>{const v=(f,N)=>{const C=N/93.75;let T=0;const O=setInterval(()=>{T+=C,T>=N&&(T=N,clearInterval(O)),f.textContent=Math.floor(T)},16)},p=new window.IntersectionObserver((f,N)=>{f.forEach(m=>{if(m.isIntersecting){const C=m.target,T=parseInt(C.getAttribute("data-target"));v(C,T),N.unobserve(C)}})},{threshold:.3});c.current.forEach(f=>{f&&p.observe(f)});const S=document.querySelectorAll(".feature-card, .stat-item");S.forEach(f=>{f.style.opacity="0",f.style.transform="translateY(20px)",f.style.transition="opacity 0.4s ease, transform 0.4s ease"});const A=new window.IntersectionObserver((f,N)=>{f.forEach(m=>{m.isIntersecting&&(m.target.style.opacity="1",m.target.style.transform="translateY(0)",N.unobserve(m.target))})},{threshold:.1});S.forEach(f=>A.observe(f));const y=z3(function(){const f=window.pageYOffset;document.querySelectorAll(".floating-card").forEach((m,C)=>{const T=m.getBoundingClientRect();if(T.top<window.innerHeight&&T.bottom>0){const O=.3+C*.05,Y=-(f*O);m.style.transform=`translateY(${Y}px)`}})},16);return window.addEventListener("scroll",y,{passive:!0}),()=>{window.removeEventListener("scroll",y)}},[]),l.jsxs("div",{children:[l.jsx("nav",{className:"navbar",children:l.jsxs("div",{className:"nav-container",children:[l.jsx("div",{className:"nav-logo",children:l.jsx(ae,{to:"/",children:"CodeLearners"})}),l.jsxs("ul",{className:`nav-menu ${d?"active":""}`,children:[l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/",className:"nav-link",onClick:()=>h(!1),end:!0,children:"Home"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/cards",className:"nav-link",onClick:()=>h(!1),children:"Learn"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/about",className:"nav-link",onClick:()=>h(!1),children:"About"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/contact",className:"nav-link",onClick:()=>h(!1),children:"Contact"})})]}),l.jsxs("div",{className:`hamburger ${d?"active":""}`,onClick:u,children:[l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"})]})]})}),l.jsxs("section",{className:"hero",children:[l.jsxs("div",{className:"hero-content",children:[l.jsxs("h1",{className:"hero-title",children:["Learn to Code the",l.jsx("span",{className:"gradient-text",children:" Right Way"})]}),l.jsx("p",{className:"hero-subtitle",children:"Stop struggling with tutorials that don't make sense. We'll teach you Python, JavaScript, and C++ step by step."}),l.jsxs("div",{className:"hero-buttons",children:[l.jsx(ae,{to:"/cards",className:"btn btn-primary",children:"Start Learning"}),l.jsx(ae,{to:"/about",className:"btn btn-secondary",children:"See How It Works"})]})]}),l.jsx("div",{className:"hero-visual",children:l.jsx("div",{className:"floating-elements",children:C3.map((v,p)=>l.jsxs(ae,{to:v.href,className:"floating-card",children:[l.jsx("i",{className:"fa-icon",children:v.icon}),l.jsx("span",{children:v.label})]},p))})})]}),l.jsx("section",{className:"features",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title",children:"Why Students Choose Us"}),l.jsx("div",{className:"features-grid",children:w3.map((v,p)=>l.jsxs("div",{className:"feature-card",children:[l.jsx("div",{className:"feature-icon",children:l.jsx("i",{className:"fa-icon",children:v.icon})}),l.jsx("h3",{children:v.title}),l.jsx("p",{children:v.desc})]},p))})]})}),l.jsx("section",{className:"stats",children:l.jsx("div",{className:"container",children:l.jsx("div",{className:"stats-grid",children:E3.map((v,p)=>l.jsxs("div",{className:"stat-item",children:[l.jsx("div",{className:"stat-number","data-target":v.target,ref:S=>c.current[p]=S,children:"0"}),l.jsx("div",{className:"stat-label",children:v.label})]},p))})})}),l.jsx(wt,{})]})}
+const QUICK_LANGUAGES = [
+  { label: 'Python', href: '/python-learn', icon: <PythonIcon size={16} /> },
+  { label: 'JavaScript', href: '/javascript-learn', icon: <JavaScriptIcon size={16} /> },
+  { label: 'C++', href: '/cpp-learn', icon: <CppIcon size={16} /> },
+  { label: 'VS Code', href: '/vscode-learn', icon: <VsCodeIcon size={16} /> },
+];
 
-export default M3;
+const FEATURES = [
+  {
+    icon: <Zap size={24} />,
+    title: 'Quick & Smooth',
+    desc: 'Zero bloat, instant navigation, and GPU-accelerated 3D visuals built for 60+ FPS performance.',
+  },
+  {
+    icon: <ShieldCheck size={24} />,
+    title: 'Verified Setup Guides',
+    desc: 'Every command, OS installer step, and official link is tested so you skip setup headaches.',
+  },
+  {
+    icon: <Layers size={24} />,
+    title: '4K Glassy Responsive UI',
+    desc: 'Crisp typography and adaptive glassmorphic layouts that scale from phones to 4K monitors.',
+  },
+  {
+    icon: <Cpu size={24} />,
+    title: 'Beginner-First Clarity',
+    desc: 'Step-by-step roadmaps for Python, JavaScript, C++, and modern developer tools without fluff.',
+  },
+];
+
+const STATS = [
+  { target: 127, suffix: '+', label: 'Projects Done' },
+  { target: 23, suffix: '+', label: 'Happy Students' },
+  { target: 847, suffix: '+', label: 'Hours Coding' },
+  { target: 8, suffix: '', label: 'Curated Tracks' },
+];
+
+const SNIPPETS = {
+  python: {
+    label: 'Python',
+    filename: 'hello.py',
+    route: '/python-learn',
+    code: `def greet(learner: str) -> str:\n    return f"Welcome to CodeLearners, {learner}!"\n\nprint(greet("Developer"))`,
+  },
+  javascript: {
+    label: 'JavaScript',
+    filename: 'app.js',
+    route: '/javascript-learn',
+    code: `const stacks = ['React', 'Node.js', 'TypeScript'];\n\nstacks.forEach((tech, index) => {\n  console.log(\`\${index + 1}. Mastering \${tech}\`);\n});`,
+  },
+  cpp: {
+    label: 'C++',
+    filename: 'main.cpp',
+    route: '/cpp-learn',
+    code: `#include <iostream>\n\nint main() {\n    std::cout << "Hello from modern C++!" << std::endl;\n    return 0;\n}`,
+  },
+};
+
+export default function Home() {
+  const [counts, setCounts] = useState(() => STATS.map(() => 0));
+  const [activeTab, setActiveTab] = useState('python');
+  const statsSectionRef = useRef(null);
+  const animatedRef = useRef(false);
+
+  useEffect(() => {
+    const el = statsSectionRef.current;
+    if (!el) return;
+
+    let intervals = [];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !animatedRef.current) {
+          animatedRef.current = true;
+          STATS.forEach((stat, idx) => {
+            const steps = 40;
+            let step = 0;
+            const id = setInterval(() => {
+              step += 1;
+              const progress = Math.min(step / steps, 1);
+              setCounts((prev) => {
+                const next = [...prev];
+                next[idx] = Math.round(stat.target * progress);
+                return next;
+              });
+              if (progress >= 1) clearInterval(id);
+            }, 22);
+            intervals.push(id);
+          });
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      intervals.forEach((id) => clearInterval(id));
+    };
+  }, []);
+
+  const currentSnippet = SNIPPETS[activeTab];
+
+  return (
+    <div>
+      <section className="hero-shell">
+        <div className="container">
+          <div className="hero-grid">
+            <div>
+              <span className="eyebrow-pill">
+                <Sparkles size={14} /> Interactive 3D Coding Academy
+              </span>
+              <h1 className="hero-title">
+                Learn to Code the <span className="gradient-text">Right Way</span>
+              </h1>
+              <p className="hero-subtitle">
+                Stop struggling with fragmented tutorials. Master Python, JavaScript, C++, and real-world engineering tracks with clean setups and guided roadmaps.
+              </p>
+              <div className="hero-actions">
+                <Link to="/cards" className="btn btn-primary">
+                  Start Learning <ArrowRight size={18} />
+                </Link>
+                <Link to="/about" className="btn btn-secondary">
+                  See How It Works
+                </Link>
+              </div>
+              <div className="hero-quick-dock">
+                <span className="quick-dock-label">Quick setup:</span>
+                {QUICK_LANGUAGES.map((item) => (
+                  <Link key={item.href} to={item.href} className="dock-pill">
+                    {item.icon}
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="hero-track-grid">
+              {HERO_TRACKS.map((track) => (
+                <Link key={track.href} to={track.href} style={{ textDecoration: 'none' }}>
+                  <TiltCard className="hero-track-card">
+                    <div className="hero-track-icon">{track.icon}</div>
+                    <h3>{track.label}</h3>
+                    <p>{track.desc}</p>
+                  </TiltCard>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="page-section">
+        <div className="container">
+          <div className="section-header">
+            <h2 className="section-title">Why Students Choose Us</h2>
+            <p className="section-subtitle">
+              Designed for clarity, speed, and real developer workflows from day one.
+            </p>
+          </div>
+          <div className="grid-4">
+            {FEATURES.map((feat) => (
+              <TiltCard key={feat.title} className="feature-card">
+                <div className="feature-icon-box">{feat.icon}</div>
+                <h3>{feat.title}</h3>
+                <p>{feat.desc}</p>
+              </TiltCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="page-section">
+        <div className="container">
+          <div className="glass-card preview-panel">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
+              <div>
+                <h2 className="section-title" style={{ textAlign: 'left', marginBottom: '0.4rem', fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)' }}>
+                  Preview Your First Program
+                </h2>
+                <p style={{ color: 'var(--text-secondary)' }}>
+                  Switch languages below and jump straight into the setup guide.
+                </p>
+              </div>
+              <Link to={currentSnippet.route} className="btn btn-primary btn-sm">
+                Open {currentSnippet.label} Guide <ArrowRight size={15} />
+              </Link>
+            </div>
+
+            <div className="tab-bar" role="tablist" aria-label="Language preview selector">
+              {Object.entries(SNIPPETS).map(([key, item]) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === key}
+                  className={`tab-pill ${activeTab === key ? 'active' : ''}`}
+                  onClick={() => setActiveTab(key)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            <CodeBlock
+              title={currentSnippet.filename}
+              language={activeTab}
+              code={currentSnippet.code}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="page-section" ref={statsSectionRef}>
+        <div className="container">
+          <div className="grid-4">
+            {STATS.map((stat, idx) => (
+              <TiltCard key={stat.label} className="stat-card">
+                <div className="stat-number gradient-text-gold">
+                  {counts[idx]}
+                  {stat.suffix}
+                </div>
+                <div className="stat-label">{stat.label}</div>
+              </TiltCard>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

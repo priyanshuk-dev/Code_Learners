@@ -1,14 +1,153 @@
-import React from 'react';
-import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
-import { Link, NavLink } from 'react-router-dom';
-const fe = NavLink;
-import Footer from '../components/Footer';
-import { Bf, Ie, Lf, Wa, Xn, _f, df, fs, h3, hs, kf, ps, ta , $a } from '../components/Icons';
+import {
+  BookOpen,
+  Cpu,
+  Layers,
+  Smartphone,
+  TabletSmartphone,
+  Terminal,
+  Video,
+  Zap,
+} from 'lucide-react';
+import TrackPageLayout from '../components/TrackPageLayout';
 
-const b = React;
-const ae = Link;
-const wt = Footer;
-const l = { jsx, jsxs, Fragment };
-function D3(){return l.jsxs("div",{className:"mobileapps-page",children:[l.jsx("nav",{className:"navbar",children:l.jsxs("div",{className:"nav-container",children:[l.jsx("div",{className:"nav-logo",children:l.jsx(ae,{to:"/",children:"CodeLearners"})}),l.jsxs("ul",{className:"nav-menu",children:[l.jsx("li",{className:"nav-item",children:l.jsx(ae,{to:"/",className:"nav-link",children:"Home"})}),l.jsx("li",{className:"nav-item",children:l.jsx(ae,{to:"/cards",className:"nav-link",children:"Cards"})}),l.jsx("li",{className:"nav-item",children:l.jsx(ae,{to:"/about",className:"nav-link",children:"About"})}),l.jsx("li",{className:"nav-item",children:l.jsx(ae,{to:"/contact",className:"nav-link",children:"Contact"})})]}),l.jsxs("div",{className:"hamburger",children:[l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"})]})]})}),l.jsxs("section",{className:"hero-section",children:[l.jsxs("div",{className:"hero-left",style:{maxWidth:"800px"},children:[l.jsx("h1",{className:"hero-title animate-fade-in",children:l.jsx("span",{className:"gradient-text",children:"Mobile Apps"})}),l.jsx("p",{className:"hero-subtitle animate-fade-in-delay",children:"Build powerful, intuitive, and scalable mobile applications for iOS and Android. Mobile apps are software applications designed to run on smartphones, tablets, and other mobile devices. They are typically downloaded and installed from app stores like Google Play or Apple's App Store. Mobile apps are often categorized into native, web, and hybrid apps, each with its own development approach."}),l.jsx("div",{className:"hero-stats-dock",children:l.jsxs("div",{className:"hero-stats animate-fade-in-delay2",children:[l.jsxs("div",{className:"stat-item",children:[l.jsx(hs,{}),l.jsx("span",{children:"iOS & Android"})]}),l.jsxs("div",{className:"stat-item",children:[l.jsx(ta,{}),l.jsx("span",{children:"Cross-Platform"})]}),l.jsxs("div",{className:"stat-item",children:[l.jsx(Ie,{}),l.jsx("span",{children:"Native & Hybrid"})]})]})})]}),l.jsx("div",{className:"hero-right",children:l.jsxs("div",{className:"floating-elements",children:[l.jsx("div",{className:"element swift",children:"Swift"}),l.jsx("div",{className:"element kotlin",children:"Kotlin"}),l.jsx("div",{className:"element react",children:"React Native"}),l.jsx("div",{className:"element flutter",children:"Flutter"}),l.jsx("div",{className:"element xamarin",children:"Xamarin"}),l.jsx("div",{className:"element ionic",children:"Ionic"})]})})]}),l.jsx("section",{className:"technologies-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Core Technologies"}),l.jsxs("div",{className:"tech-grid",children:[l.jsxs("div",{className:"tech-card animate-fade-in-delay",children:[l.jsx("div",{className:"tech-icon",children:l.jsx(fs,{})}),l.jsx("h3",{children:"iOS Development"}),l.jsx("p",{children:"Native iOS app development with Swift and SwiftUI"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"Swift/SwiftUI"}),l.jsx("span",{children:"Xcode"}),l.jsx("span",{children:"Core Data"})]})]}),l.jsxs("div",{className:"tech-card animate-fade-in-delay2",children:[l.jsx("div",{className:"tech-icon",children:l.jsx(df,{})}),l.jsx("h3",{children:"Android Development"}),l.jsx("p",{children:"Native Android development with Kotlin and Jetpack"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"Kotlin"}),l.jsx("span",{children:"Jetpack Compose"}),l.jsx("span",{children:"Android Studio"})]})]}),l.jsxs("div",{className:"tech-card animate-fade-in-delay",children:[l.jsx("div",{className:"tech-icon",children:l.jsx(kf,{})}),l.jsx("h3",{children:"React Native"}),l.jsx("p",{children:"Cross-platform development with JavaScript"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"JavaScript/TypeScript"}),l.jsx("span",{children:"Expo"}),l.jsx("span",{children:"Redux"})]})]}),l.jsxs("div",{className:"tech-card animate-fade-in-delay2",children:[l.jsx("div",{className:"tech-icon",children:l.jsx(_f,{})}),l.jsx("h3",{children:"Flutter"}),l.jsx("p",{children:"Google's UI toolkit for cross-platform apps"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"Dart"}),l.jsx("span",{children:"Material Design"}),l.jsx("span",{children:"Hot Reload"})]})]}),l.jsxs("div",{className:"tech-card animate-fade-in-delay",children:[l.jsx("div",{className:"tech-icon",children:l.jsx(Bf,{})}),l.jsx("h3",{children:"Xamarin"}),l.jsx("p",{children:"Microsoft's cross-platform solution with C#"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"C#"}),l.jsx("span",{children:".NET"}),l.jsx("span",{children:"Visual Studio"})]})]}),l.jsxs("div",{className:"tech-card animate-fade-in-delay2",children:[l.jsx("div",{className:"tech-icon",children:l.jsx(Lf,{})}),l.jsx("h3",{children:"Ionic"}),l.jsx("p",{children:"Hybrid apps with web technologies"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"Angular/React/Vue"}),l.jsx("span",{children:"Cordova"}),l.jsx("span",{children:"Capacitor"})]})]})]})]})}),l.jsx("section",{className:"roles-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Roles & Responsibilities"}),l.jsxs("div",{className:"roles-grid",children:[l.jsxs("div",{className:"role-card animate-fade-in-delay",children:[l.jsx("div",{className:"role-icon",children:l.jsx(fs,{})}),l.jsx("h3",{children:"iOS Developer"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Develop native iOS applications"}),l.jsx("li",{children:"Implement UI/UX designs with SwiftUI"}),l.jsx("li",{children:"Integrate with Apple services and APIs"}),l.jsx("li",{children:"Ensure App Store compliance"})]})]}),l.jsxs("div",{className:"role-card animate-fade-in-delay2",children:[l.jsx("div",{className:"role-icon",children:l.jsx(df,{})}),l.jsx("h3",{children:"Android Developer"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Build native Android applications"}),l.jsx("li",{children:"Use modern Android development tools"}),l.jsx("li",{children:"Implement Material Design principles"}),l.jsx("li",{children:"Optimize for Google Play Store"})]})]}),l.jsxs("div",{className:"role-card animate-fade-in-delay",children:[l.jsx("div",{className:"role-icon",children:l.jsx(hs,{})}),l.jsx("h3",{children:"Cross-Platform Developer"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Develop apps for multiple platforms"}),l.jsx("li",{children:"Use frameworks like React Native/Flutter"}),l.jsx("li",{children:"Maintain codebase efficiency"}),l.jsx("li",{children:"Ensure consistent user experience"})]})]})]})]})}),l.jsx("section",{className:"roadmap-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Learning Roadmap"}),l.jsxs("div",{className:"roadmap",children:[l.jsxs("div",{className:"roadmap-item animate-fade-in-delay",children:[l.jsx("div",{className:"roadmap-number",children:"1"}),l.jsxs("div",{className:"roadmap-content",children:[l.jsx("h3",{children:"Foundation (2-3 months)"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Programming fundamentals (JavaScript/Java/Swift)"}),l.jsx("li",{children:"Mobile app architecture patterns"}),l.jsx("li",{children:"UI/UX design principles"}),l.jsx("li",{children:"Version control with Git"})]})]})]}),l.jsxs("div",{className:"roadmap-item animate-fade-in-delay2",children:[l.jsx("div",{className:"roadmap-number",children:"2"}),l.jsxs("div",{className:"roadmap-content",children:[l.jsx("h3",{children:"Platform-Specific Development (4-6 months)"}),l.jsxs("ul",{children:[l.jsx("li",{children:"iOS: Swift, SwiftUI, Xcode"}),l.jsx("li",{children:"Android: Kotlin, Jetpack Compose"}),l.jsx("li",{children:"App lifecycle and state management"}),l.jsx("li",{children:"Platform-specific APIs and services"})]})]})]}),l.jsxs("div",{className:"roadmap-item animate-fade-in-delay",children:[l.jsx("div",{className:"roadmap-number",children:"3"}),l.jsxs("div",{className:"roadmap-content",children:[l.jsx("h3",{children:"Cross-Platform Development (3-4 months)"}),l.jsxs("ul",{children:[l.jsx("li",{children:"React Native or Flutter framework"}),l.jsx("li",{children:"State management (Redux/Provider)"}),l.jsx("li",{children:"Native module integration"}),l.jsx("li",{children:"Performance optimization"})]})]})]}),l.jsxs("div",{className:"roadmap-item animate-fade-in-delay2",children:[l.jsx("div",{className:"roadmap-number",children:"4"}),l.jsxs("div",{className:"roadmap-content",children:[l.jsx("h3",{children:"Advanced Topics (2-3 months)"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Testing (Unit, Integration, E2E)"}),l.jsx("li",{children:"CI/CD for mobile apps"}),l.jsx("li",{children:"App store deployment"}),l.jsx("li",{children:"Analytics and crash reporting"})]})]})]})]})]})}),l.jsx("section",{className:"resources-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Learning Resources"}),l.jsxs("div",{className:"resources-grid",children:[l.jsxs("div",{className:"resource-card animate-fade-in-delay",children:[l.jsx("div",{className:"resource-icon",children:l.jsx(ps,{})}),l.jsx("h3",{children:"Official Documentation"}),l.jsxs("ul",{children:[l.jsx("li",{children:l.jsx("a",{href:"https://developer.apple.com/",target:"_blank",rel:"noopener",children:"Apple Developer"})}),l.jsx("li",{children:l.jsx("a",{href:"https://developer.android.com/",target:"_blank",rel:"noopener",children:"Android Developer"})}),l.jsx("li",{children:l.jsx("a",{href:"https://reactnative.dev/",target:"_blank",rel:"noopener",children:"React Native"})}),l.jsx("li",{children:l.jsx("a",{href:"https://flutter.dev/",target:"_blank",rel:"noopener",children:"Flutter"})})]})]}),l.jsxs("div",{className:"resource-card animate-fade-in-delay2",children:[l.jsx("div",{className:"resource-icon",children:l.jsx(Wa,{})}),l.jsx("h3",{children:"Online Courses"}),l.jsxs("ul",{children:[l.jsx("li",{children:l.jsx("a",{href:"https://www.udemy.com/",target:"_blank",rel:"noopener",children:"Udemy Mobile Courses"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.coursera.org/",target:"_blank",rel:"noopener",children:"Coursera"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.pluralsight.com/",target:"_blank",rel:"noopener",children:"Pluralsight"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.raywenderlich.com/",target:"_blank",rel:"noopener",children:"Ray Wenderlich"})})]})]}),l.jsxs("div",{className:"resource-card animate-fade-in-delay",children:[l.jsx("div",{className:"resource-icon",children:l.jsx($a,{})}),l.jsx("h3",{children:"Practice Platforms"}),l.jsxs("ul",{children:[l.jsx("li",{children:l.jsx("a",{href:"https://www.hackerrank.com/",target:"_blank",rel:"noopener",children:"HackerRank"})}),l.jsx("li",{children:l.jsx("a",{href:"https://leetcode.com/",target:"_blank",rel:"noopener",children:"LeetCode"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.codewars.com/",target:"_blank",rel:"noopener",children:"Codewars"})}),l.jsx("li",{children:l.jsx("a",{href:"https://github.com/",target:"_blank",rel:"noopener",children:"GitHub Projects"})})]})]}),l.jsxs("div",{className:"resource-card animate-fade-in-delay2",children:[l.jsx("div",{className:"resource-icon",children:l.jsx(Xn,{})}),l.jsx("h3",{children:"YouTube Channels"}),l.jsxs("ul",{children:[l.jsx("li",{children:l.jsx("a",{href:"https://www.youtube.com/c/DesignCodeTeam",target:"_blank",rel:"noopener",children:"Design Code"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.youtube.com/c/CodeWithChris",target:"_blank",rel:"noopener",children:"Code With Chris"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.youtube.com/c/ProgrammingWithMosh",target:"_blank",rel:"noopener",children:"Programming with Mosh"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.youtube.com/c/TheNetNinja",target:"_blank",rel:"noopener",children:"The Net Ninja"})})]})]})]})]})}),l.jsx("section",{className:"market-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Job Market Insights"}),l.jsxs("div",{className:"market-stats",children:[l.jsxs("div",{className:"stat-card animate-fade-in-delay",children:[l.jsx("div",{className:"stat-number",children:"$85,000"}),l.jsx("div",{className:"stat-label",children:"Average Salary"})]}),l.jsxs("div",{className:"stat-card animate-fade-in-delay2",children:[l.jsx("div",{className:"stat-number",children:"25%"}),l.jsx("div",{className:"stat-label",children:"Growth Rate"})]}),l.jsxs("div",{className:"stat-card animate-fade-in-delay",children:[l.jsx("div",{className:"stat-number",children:"2.1M+"}),l.jsx("div",{className:"stat-label",children:"Job Openings"})]}),l.jsxs("div",{className:"stat-card animate-fade-in-delay2",children:[l.jsx("div",{className:"stat-number",children:"4.7★"}),l.jsx("div",{className:"stat-label",children:"Job Satisfaction"})]})]})]})}),l.jsx(wt,{})]})}
-
-export default D3;
+export default function MobileApps() {
+  return (
+    <TrackPageLayout
+      badge="Career Track"
+      title="Mobile App"
+      gradientTitle="Development"
+      subtitle="Build fast native and cross-platform iOS and Android applications using Swift, Kotlin, React Native, and Flutter."
+      pillars={[
+        { icon: <Smartphone size={16} />, label: 'iOS & Android' },
+        { icon: <Layers size={16} />, label: 'Cross-Platform' },
+        { icon: <Zap size={16} />, label: '60+ FPS Native Feel' },
+      ]}
+      stackTags={['Swift', 'Kotlin', 'React Native', 'Flutter', 'Expo', 'Firebase', 'REST APIs']}
+      technologies={[
+        {
+          icon: <Smartphone size={24} />,
+          name: 'Swift & SwiftUI',
+          desc: "Apple's modern declarative UI toolkit and fast native language for iOS, iPadOS, and macOS.",
+          tags: ['SwiftUI', 'Xcode', 'iOS SDK', 'Combine'],
+        },
+        {
+          icon: <TabletSmartphone size={24} />,
+          name: 'Kotlin & Jetpack Compose',
+          desc: 'Google’s preferred Android language with modern declarative UI and coroutines.',
+          tags: ['Compose', 'Android Studio', 'Coroutines', 'Material 3'],
+        },
+        {
+          icon: <Layers size={24} />,
+          name: 'React Native & Expo',
+          desc: 'Ship iOS and Android apps from a single React + JavaScript/TypeScript codebase.',
+          tags: ['Expo', 'React Navigation', 'Native Modules', 'OTA Updates'],
+        },
+        {
+          icon: <Zap size={24} />,
+          name: 'Flutter & Dart',
+          desc: 'Google’s cross-platform framework rendering custom high-FPS interfaces across mobile and web.',
+          tags: ['Dart', 'Widgets', 'Hot Reload', 'Cross-Platform'],
+        },
+        {
+          icon: <Cpu size={24} />,
+          name: 'Local Storage & Offline Sync',
+          desc: 'Keep apps responsive offline with SQLite, AsyncStorage, or encrypted device storage.',
+          tags: ['SQLite', 'Offline-First', 'Keychain', 'Caching'],
+        },
+      ]}
+      roles={[
+        {
+          icon: <Smartphone size={24} />,
+          title: 'iOS Developer',
+          bullets: [
+            'Craft native iPhone & iPad experiences in SwiftUI and UIKit',
+            'Integrate Apple Pay, push notifications, and HealthKit/CoreData',
+            'Manage TestFlight betas and App Store Connect releases',
+          ],
+        },
+        {
+          icon: <TabletSmartphone size={24} />,
+          title: 'Android Developer',
+          bullets: [
+            'Build adaptive Android apps with Kotlin and Jetpack Compose',
+            'Optimize battery usage, background workers, and screen sizes',
+            'Publish signed app bundles to Google Play Console',
+          ],
+        },
+        {
+          icon: <Layers size={24} />,
+          title: 'Cross-Platform Engineer',
+          bullets: [
+            'Maintain one shared codebase for iOS & Android with React Native or Flutter',
+            'Bridge native camera, GPS, and biometric APIs cleanly',
+            'Accelerate feature launches for mobile-first startups',
+          ],
+        },
+      ]}
+      roadmap={[
+        {
+          title: 'Choose Native or Cross-Platform (Weeks 1–4)',
+          items: [
+            'Learn JavaScript/React (for React Native) or Dart (for Flutter)',
+            'Set up Expo Go on your phone or Android Studio / Xcode emulators',
+            'Build layouts, navigation stacks, and reusable UI components',
+          ],
+        },
+        {
+          title: 'Data, Auth & Device APIs (Weeks 5–10)',
+          items: [
+            'Fetch live APIs and manage loading/error states gracefully',
+            'Persist user sessions, preferences, and local SQLite data',
+            'Integrate camera, location, notifications, and animations',
+          ],
+        },
+        {
+          title: 'Testing & Store Publishing (Weeks 11–14)',
+          items: [
+            'Profile rendering performance and memory across real devices',
+            'Generate signed Android AAB & iOS builds with EAS or Fastlane',
+            'Publish to TestFlight, Play Internal Testing, and production',
+          ],
+        },
+      ]}
+      resources={[
+        {
+          icon: <BookOpen size={24} />,
+          title: 'Official Platform Docs',
+          links: [
+            { label: 'React Native Docs', url: 'https://reactnative.dev/' },
+            { label: 'Flutter Docs', url: 'https://flutter.dev/' },
+            { label: 'Apple Developer', url: 'https://developer.apple.com/' },
+            { label: 'Android Developers', url: 'https://developer.android.com/' },
+          ],
+        },
+        {
+          icon: <Terminal size={24} />,
+          title: 'Guided Practice & Courses',
+          links: [
+            { label: 'Kodeco (formerly RayWenderlich)', url: 'https://www.kodeco.com/' },
+            { label: 'Expo Documentation', url: 'https://docs.expo.dev/' },
+            { label: 'Coursera Mobile Tracks', url: 'https://www.coursera.org/' },
+            { label: 'LeetCode', url: 'https://leetcode.com/' },
+          ],
+        },
+        {
+          icon: <Video size={24} />,
+          title: 'Video Creators',
+          links: [
+            { label: 'CodeWithChris (iOS)', url: 'https://www.youtube.com/c/CodeWithChris' },
+            { label: 'Programming with Mosh', url: 'https://www.youtube.com/c/ProgrammingWithMosh' },
+            { label: 'The Net Ninja', url: 'https://www.youtube.com/c/TheNetNinja' },
+            { label: 'Design+Code', url: 'https://www.youtube.com/c/DesignCodeTeam' },
+          ],
+        },
+      ]}
+      marketStats={[
+        { value: '6.8B+', label: 'Global Smartphone Users' },
+        { value: '250B+', label: 'Annual App Downloads' },
+        { value: '2x Faster', label: 'Cross-Platform Shipping' },
+        { value: 'High', label: 'Product Studio Demand' },
+      ]}
+    />
+  );
+}

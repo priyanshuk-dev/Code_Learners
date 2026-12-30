@@ -1,57 +1,161 @@
-import React from 'react';
-import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
-import { Link, NavLink } from 'react-router-dom';
-const fe = NavLink;
-import Footer from '../components/Footer';
-import { h3 } from '../components/Icons';
+import {
+  BarChart3,
+  BookOpen,
+  Brain,
+  Cpu,
+  Database,
+  Sparkles,
+  Terminal,
+  Video,
+  Workflow,
+} from 'lucide-react';
+import TrackPageLayout from '../components/TrackPageLayout';
+import { PythonIcon } from '../components/BrandIcons';
 
-const b = React;
-const ae = Link;
-const wt = Footer;
-const l = { jsx, jsxs, Fragment };
-const L3=()=>{const c=b.useRef(null),d=b.useRef(null),h=b.useRef(null);let u=b.useRef();return b.useEffect(()=>{const v={threshold:.1,rootMargin:"0px 0px -50px 0px"},p=new window.IntersectionObserver(f=>{f.forEach(N=>{N.isIntersecting&&(N.target.style.opacity="1",N.target.style.transform="translateY(0)")})},v);document.querySelectorAll(".animate-fade-in, .animate-fade-in-delay, .animate-fade-in-delay2").forEach(f=>{f.style.opacity="0",f.style.transform="translateY(30px)",f.style.transition="opacity 0.6s ease, transform 0.6s ease",p.observe(f)}),document.querySelectorAll(".element").forEach((f,N)=>{f.style.animationDelay=`${N*.5}s`,f.addEventListener("mouseenter",function(){this.style.transform="scale(1.1) rotate(5deg)"}),f.addEventListener("mouseleave",function(){this.style.transform="scale(1) rotate(0deg)"})}),[".tech-card",".role-card",".resource-card"].forEach(f=>{document.querySelectorAll(f).forEach(N=>{N.addEventListener("mouseenter",function(){this.style.transform="translateY(-15px) scale(1.02)"}),N.addEventListener("mouseleave",function(){this.style.transform="translateY(0) scale(1)"})})});const S=()=>{const f=window.pageYOffset,N=document.querySelector(".hero-content"),m=document.querySelector(".hero-visual");if(N&&m){const C=f*-.5;N.style.transform=`translateY(${C}px)`,m.style.transform=`translateY(${C*.5}px)`}if(c.current){const C=window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100;c.current.style.width=C+"%"}};if(window.addEventListener("scroll",S),h.current){const f="AI & Machine Learning";h.current.textContent="";let N=0;const m=()=>{N<f.length&&(h.current.textContent+=f.charAt(N),N++,u.current=setTimeout(m,100))};u.current=setTimeout(m,500)}const A=document.querySelectorAll(".roadmap-item"),y=new window.IntersectionObserver(f=>{f.forEach(N=>{N.isIntersecting&&(N.target.style.opacity="1",N.target.style.transform="translateX(0)")})},{threshold:.3});if(A.forEach((f,N)=>{f.style.opacity="0",f.style.transform=N%2===0?"translateX(-50px)":"translateX(50px)",f.style.transition="opacity 0.8s ease, transform 0.8s ease",y.observe(f)}),document.querySelectorAll(".tech-card, .role-card, .resource-card, .stat-card").forEach(f=>{f.addEventListener("click",function(){this.style.transform="scale(0.95)",setTimeout(()=>{this.style.transform=""},150)})}),document.querySelectorAll("button, .card-action-btn").forEach(f=>{f.addEventListener("click",function(N){const m=document.createElement("span"),C=this.getBoundingClientRect(),T=Math.max(C.width,C.height),O=N.clientX-C.left-T/2,Y=N.clientY-C.top-T/2;m.style.width=m.style.height=T+"px",m.style.left=O+"px",m.style.top=Y+"px",m.classList.add("ripple"),this.appendChild(m),setTimeout(()=>{m.remove()},600)})}),!document.getElementById("ai-ml-ripple-style")){const f=document.createElement("style");f.id="ai-ml-ripple-style",f.textContent=`
-        .ripple {
-          position: absolute;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.3);
-          transform: scale(0);
-          animation: ripple-animation 0.6s linear;
-          pointer-events: none;
-        }
-        @keyframes ripple-animation {
-          to {
-            transform: scale(4);
-            opacity: 0;
-          }
-        }
-      `,document.head.appendChild(f)}if(d.current){d.current.innerHTML="";const f=["🧠","🤖","⚡","🔬","📊","💡"];for(let N=0;N<30;N++){const m=document.createElement("div");m.style.position="absolute",m.style.fontSize="20px",m.style.animation=`float-particle ${Math.random()*10+10}s linear infinite`,m.style.left=`${Math.random()*100}%`,m.style.top=`${Math.random()*100}%`,m.style.opacity="0.3",m.textContent=f[Math.floor(Math.random()*f.length)],d.current.appendChild(m)}}if(!document.getElementById("ai-ml-particle-style")){const f=document.createElement("style");f.id="ai-ml-particle-style",f.textContent=`
-        @keyframes float-particle {
-          0% {
-            transform: translateY(100vh) rotate(0deg);
-            opacity: 0;
-          }
-          10% {
-            opacity: 0.3;
-          }
-          90% {
-            opacity: 0.3;
-          }
-          100% {
-            transform: translateY(-100px) rotate(360deg);
-            opacity: 0;
-          }
-        }
-      `,document.head.appendChild(f)}if(!document.getElementById("ai-ml-anim-style")){const f=document.createElement("style");f.id="ai-ml-anim-style",f.textContent=`
-        @keyframes bounceIn {
-          0% { opacity: 0; transform: scale(0.3); }
-          50% { opacity: 1; transform: scale(1.05); }
-          70% { transform: scale(0.9); }
-          100% { opacity: 1; transform: scale(1); }
-        }
-        @keyframes slideInLeft {
-          0% { opacity: 0; transform: translateX(-100px); }
-          100% { opacity: 1; transform: translateX(0); }
-        }
-      `,document.head.appendChild(f)}return()=>{window.removeEventListener("scroll",S),u.current&&clearTimeout(u.current)}},[]),l.jsxs("div",{className:"ai-ml-page",style:{position:"relative",zIndex:2},children:[l.jsx("div",{ref:c,style:{position:"fixed",top:0,left:0,width:"0%",height:"3px",background:"linear-gradient(45deg, #667eea, #764ba2)",zIndex:9999,transition:"width 0.1s ease"}}),l.jsx("div",{ref:d,style:{position:"fixed",top:0,left:0,width:"100%",height:"100%",pointerEvents:"none",zIndex:1,overflow:"hidden"}}),l.jsx("nav",{className:"navbar",children:l.jsxs("div",{className:"nav-container",children:[l.jsx("div",{className:"nav-logo",children:l.jsx(ae,{to:"/",children:"CodeLearners"})}),l.jsxs("ul",{className:"nav-menu",children:[l.jsx("li",{className:"nav-item",children:l.jsx(ae,{to:"/",className:"nav-link",children:"Home"})}),l.jsx("li",{className:"nav-item",children:l.jsx(ae,{to:"/cards",className:"nav-link",children:"Cards"})}),l.jsx("li",{className:"nav-item",children:l.jsx(ae,{to:"/about",className:"nav-link",children:"About"})}),l.jsx("li",{className:"nav-item",children:l.jsx(ae,{to:"/contact",className:"nav-link",children:"Contact"})})]}),l.jsxs("div",{className:"hamburger",children:[l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"})]})]})}),l.jsxs("section",{className:"hero-section",children:[l.jsxs("div",{className:"hero-left",children:[l.jsx("h1",{className:"hero-title animate-fade-in",children:l.jsx("span",{className:"gradient-text",ref:h})}),l.jsx("p",{className:"hero-subtitle animate-fade-in-delay",children:"AI (Artificial Intelligence) and ML (Machine Learning) are closely related fields, but they are not the same. AI is a broader concept encompassing the simulation of human intelligence in machines, while ML is a specific approach within AI that enables systems to learn from data without explicit programming. Essentially, ML is a subset of AI that focuses on enabling machines to learn from data and improve their performance over time"}),l.jsxs("div",{className:"hero-stats animate-fade-in-delay2",children:[l.jsxs("div",{className:"stat-item",children:[l.jsx("i",{className:"fas fa-brain"}),l.jsx("span",{children:"Deep Learning"})]}),l.jsxs("div",{className:"stat-item",children:[l.jsx("i",{className:"fas fa-chart-line"}),l.jsx("span",{children:"Data Science"})]}),l.jsxs("div",{className:"stat-item",children:[l.jsx("i",{className:"fas fa-robot"}),l.jsx("span",{children:"Automation"})]})]})]}),l.jsx("div",{className:"hero-right",children:l.jsxs("div",{className:"floating-elements",children:[l.jsx("div",{className:"element python",children:"Python"}),l.jsx("div",{className:"element tensorflow",children:"TensorFlow"}),l.jsx("div",{className:"element pytorch",children:"PyTorch"}),l.jsx("div",{className:"element scikit",children:"Scikit-learn"}),l.jsx("div",{className:"element pandas",children:"Pandas"}),l.jsx("div",{className:"element numpy",children:"NumPy"})]})})]}),l.jsx("section",{className:"technologies-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Core Technologies"}),l.jsxs("div",{className:"tech-grid",children:[l.jsxs("div",{className:"tech-card animate-fade-in-delay",children:[l.jsx("div",{className:"tech-icon",children:l.jsx("i",{className:"fab fa-python"})}),l.jsx("h3",{children:"Python"}),l.jsx("p",{children:"Primary language for AI/ML development and data science"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"NumPy & Pandas"}),l.jsx("span",{children:"Matplotlib"}),l.jsx("span",{children:"Jupyter Notebooks"})]})]}),l.jsxs("div",{className:"tech-card animate-fade-in-delay2",children:[l.jsx("div",{className:"tech-icon",children:l.jsx("i",{className:"fas fa-brain"})}),l.jsx("h3",{children:"Deep Learning"}),l.jsx("p",{children:"Neural networks and advanced AI architectures"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"TensorFlow"}),l.jsx("span",{children:"PyTorch"}),l.jsx("span",{children:"Keras"})]})]}),l.jsxs("div",{className:"tech-card animate-fade-in-delay",children:[l.jsx("div",{className:"tech-icon",children:l.jsx("i",{className:"fas fa-chart-bar"})}),l.jsx("h3",{children:"Machine Learning"}),l.jsx("p",{children:"Statistical learning and predictive modeling"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"Scikit-learn"}),l.jsx("span",{children:"XGBoost"}),l.jsx("span",{children:"Random Forest"})]})]}),l.jsxs("div",{className:"tech-card animate-fade-in-delay2",children:[l.jsx("div",{className:"tech-icon",children:l.jsx("i",{className:"fas fa-database"})}),l.jsx("h3",{children:"Data Processing"}),l.jsx("p",{children:"Big data handling and preprocessing"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"Apache Spark"}),l.jsx("span",{children:"Hadoop"}),l.jsx("span",{children:"SQL & NoSQL"})]})]}),l.jsxs("div",{className:"tech-card animate-fade-in-delay",children:[l.jsx("div",{className:"tech-icon",children:l.jsx("i",{className:"fas fa-cloud"})}),l.jsx("h3",{children:"Cloud AI Services"}),l.jsx("p",{children:"Cloud-based AI and ML platforms"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"AWS SageMaker"}),l.jsx("span",{children:"Azure ML"}),l.jsx("span",{children:"Google AI"})]})]}),l.jsxs("div",{className:"tech-card animate-fade-in-delay2",children:[l.jsx("div",{className:"tech-icon",children:l.jsx("i",{className:"fas fa-eye"})}),l.jsx("h3",{children:"Computer Vision"}),l.jsx("p",{children:"Image and video processing with AI"}),l.jsxs("div",{className:"tech-features",children:[l.jsx("span",{children:"OpenCV"}),l.jsx("span",{children:"YOLO"}),l.jsx("span",{children:"CNN Models"})]})]})]})]})}),l.jsx("section",{className:"roles-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Roles & Responsibilities"}),l.jsxs("div",{className:"roles-grid",children:[l.jsxs("div",{className:"role-card animate-fade-in-delay",children:[l.jsx("div",{className:"role-icon",children:l.jsx("i",{className:"fas fa-chart-line"})}),l.jsx("h3",{children:"Data Scientist"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Analyze complex datasets and extract insights"}),l.jsx("li",{children:"Build predictive models and algorithms"}),l.jsx("li",{children:"Communicate findings to stakeholders"}),l.jsx("li",{children:"Implement statistical analysis methods"})]})]}),l.jsxs("div",{className:"role-card animate-fade-in-delay2",children:[l.jsx("div",{className:"role-icon",children:l.jsx("i",{className:"fas fa-brain"})}),l.jsx("h3",{children:"Machine Learning Engineer"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Design and implement ML pipelines"}),l.jsx("li",{children:"Optimize model performance and scalability"}),l.jsx("li",{children:"Deploy models to production environments"}),l.jsx("li",{children:"Monitor and maintain ML systems"})]})]}),l.jsxs("div",{className:"role-card animate-fade-in-delay",children:[l.jsx("div",{className:"role-icon",children:l.jsx("i",{className:"fas fa-robot"})}),l.jsx("h3",{children:"AI Research Engineer"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Develop cutting-edge AI algorithms"}),l.jsx("li",{children:"Research new ML techniques and approaches"}),l.jsx("li",{children:"Implement deep learning architectures"}),l.jsx("li",{children:"Contribute to AI innovation"})]})]})]})]})}),l.jsx("section",{className:"roadmap-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Learning Roadmap"}),l.jsxs("div",{className:"roadmap",children:[l.jsxs("div",{className:"roadmap-item animate-fade-in-delay",children:[l.jsx("div",{className:"roadmap-number",children:"1"}),l.jsxs("div",{className:"roadmap-content",children:[l.jsx("h3",{children:"Foundation (3-4 months)"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Python programming fundamentals"}),l.jsx("li",{children:"Mathematics (Linear Algebra, Calculus)"}),l.jsx("li",{children:"Statistics and probability"}),l.jsx("li",{children:"Data manipulation with Pandas/NumPy"})]})]})]}),l.jsxs("div",{className:"roadmap-item animate-fade-in-delay2",children:[l.jsx("div",{className:"roadmap-number",children:"2"}),l.jsxs("div",{className:"roadmap-content",children:[l.jsx("h3",{children:"Machine Learning (4-5 months)"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Supervised and unsupervised learning"}),l.jsx("li",{children:"Scikit-learn for ML algorithms"}),l.jsx("li",{children:"Model evaluation and validation"}),l.jsx("li",{children:"Feature engineering and selection"})]})]})]}),l.jsxs("div",{className:"roadmap-item animate-fade-in-delay",children:[l.jsx("div",{className:"roadmap-number",children:"3"}),l.jsxs("div",{className:"roadmap-content",children:[l.jsx("h3",{children:"Deep Learning (4-6 months)"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Neural networks fundamentals"}),l.jsx("li",{children:"TensorFlow and PyTorch frameworks"}),l.jsx("li",{children:"CNN, RNN, and Transformer models"}),l.jsx("li",{children:"Computer vision and NLP applications"})]})]})]}),l.jsxs("div",{className:"roadmap-item animate-fade-in-delay2",children:[l.jsx("div",{className:"roadmap-number",children:"4"}),l.jsxs("div",{className:"roadmap-content",children:[l.jsx("h3",{children:"Advanced Topics (3-4 months)"}),l.jsxs("ul",{children:[l.jsx("li",{children:"Big data processing (Spark, Hadoop)"}),l.jsx("li",{children:"MLOps and model deployment"}),l.jsx("li",{children:"Cloud AI services integration"}),l.jsx("li",{children:"Research and innovation in AI"})]})]})]})]})]})}),l.jsx("section",{className:"resources-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Learning Resources"}),l.jsxs("div",{className:"resources-grid",children:[l.jsxs("div",{className:"resource-card animate-fade-in-delay",children:[l.jsx("div",{className:"resource-icon",children:l.jsx("i",{className:"fas fa-graduation-cap"})}),l.jsx("h3",{children:"Online Courses"}),l.jsxs("ul",{children:[l.jsx("li",{children:l.jsx("a",{href:"https://www.coursera.org/",target:"_blank",rel:"noopener",children:"Coursera ML Specialization"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.edx.org/",target:"_blank",rel:"noopener",children:"edX AI Courses"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.udacity.com/",target:"_blank",rel:"noopener",children:"Udacity Nanodegree"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.fast.ai/",target:"_blank",rel:"noopener",children:"Fast.ai Practical Deep Learning"})})]})]}),l.jsxs("div",{className:"resource-card animate-fade-in-delay2",children:[l.jsx("div",{className:"resource-icon",children:l.jsx("i",{className:"fas fa-book"})}),l.jsx("h3",{children:"Books & Documentation"}),l.jsxs("ul",{children:[l.jsx("li",{children:l.jsx("a",{href:"https://www.tensorflow.org/",target:"_blank",rel:"noopener",children:"TensorFlow Documentation"})}),l.jsx("li",{children:l.jsx("a",{href:"https://pytorch.org/",target:"_blank",rel:"noopener",children:"PyTorch Documentation"})}),l.jsx("li",{children:l.jsx("a",{href:"https://scikit-learn.org/",target:"_blank",rel:"noopener",children:"Scikit-learn Guide"})}),l.jsx("li",{children:l.jsx("a",{href:"https://pandas.pydata.org/",target:"_blank",rel:"noopener",children:"Pandas Documentation"})})]})]}),l.jsxs("div",{className:"resource-card animate-fade-in-delay",children:[l.jsx("div",{className:"resource-icon",children:l.jsx("i",{className:"fas fa-tools"})}),l.jsx("h3",{children:"Practice Platforms"}),l.jsxs("ul",{children:[l.jsx("li",{children:l.jsx("a",{href:"https://www.kaggle.com/",target:"_blank",rel:"noopener",children:"Kaggle Competitions"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.datacamp.com/",target:"_blank",rel:"noopener",children:"DataCamp"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.hackerrank.com/",target:"_blank",rel:"noopener",children:"HackerRank ML"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.analyticsvidhya.com/",target:"_blank",rel:"noopener",children:"Analytics Vidhya"})})]})]}),l.jsxs("div",{className:"resource-card animate-fade-in-delay2",children:[l.jsx("div",{className:"resource-icon",children:l.jsx("i",{className:"fas fa-youtube"})}),l.jsx("h3",{children:"YouTube Channels"}),l.jsxs("ul",{children:[l.jsx("li",{children:l.jsx("a",{href:"https://www.youtube.com/c/3Blue1Brown",target:"_blank",rel:"noopener",children:"3Blue1Brown"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.youtube.com/c/Sentdex",target:"_blank",rel:"noopener",children:"Sentdex"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.youtube.com/c/KrishNaik",target:"_blank",rel:"noopener",children:"Krish Naik"})}),l.jsx("li",{children:l.jsx("a",{href:"https://www.youtube.com/c/StatQuest",target:"_blank",rel:"noopener",children:"StatQuest"})})]})]})]})]})}),l.jsx("section",{className:"market-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Job Market Insights"}),l.jsxs("div",{className:"market-stats",children:[l.jsxs("div",{className:"stat-card animate-fade-in-delay",children:[l.jsx("div",{className:"stat-number",children:"$172,000"}),l.jsx("div",{className:"stat-label",children:"Average Salary"})]}),l.jsxs("div",{className:"stat-card animate-fade-in-delay2",children:[l.jsx("div",{className:"stat-number",children:"23%"}),l.jsx("div",{className:"stat-label",children:"Growth Rate"})]}),l.jsxs("div",{className:"stat-card animate-fade-in-delay",children:[l.jsx("div",{className:"stat-number",children:"500,000+"}),l.jsx("div",{className:"stat-label",children:"Job Openings"})]}),l.jsxs("div",{className:"stat-card animate-fade-in-delay2",children:[l.jsx("div",{className:"stat-number",children:"4.2★"}),l.jsx("div",{className:"stat-label",children:"Job Satisfaction"})]})]})]})}),l.jsx(wt,{})]})}
-
-export default L3;
+export default function AiMl() {
+  return (
+    <TrackPageLayout
+      badge="Career Track"
+      title="AI & Machine"
+      gradientTitle="Learning"
+      subtitle="Master Python, math intuition, Scikit-learn, PyTorch, and modern LLM workflows to build intelligent systems."
+      pillars={[
+        { icon: <Brain size={16} />, label: 'Deep Learning' },
+        { icon: <BarChart3 size={16} />, label: 'Data Science' },
+        { icon: <Workflow size={16} />, label: 'AI Engineering' },
+      ]}
+      stackTags={['Python', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'Pandas', 'NumPy', 'LLMs']}
+      technologies={[
+        {
+          icon: <PythonIcon size={24} />,
+          name: 'Python, NumPy & Pandas',
+          desc: 'Fast vectorized arrays, tabular data wrangling, cleaning, and exploratory analysis.',
+          tags: ['NumPy', 'Pandas', 'Jupyter', 'DataFrames'],
+        },
+        {
+          icon: <BarChart3 size={24} />,
+          name: 'Scikit-learn',
+          desc: 'Classical ML algorithms: regression, decision trees, clustering, cross-validation, and pipelines.',
+          tags: ['Regression', 'Classification', 'Pipelines', 'Metrics'],
+        },
+        {
+          icon: <Brain size={24} />,
+          name: 'PyTorch',
+          desc: 'Industry-standard dynamic deep learning framework for neural networks, vision, and transformers.',
+          tags: ['Tensors', 'Autograd', 'Transformers', 'GPU Training'],
+        },
+        {
+          icon: <Cpu size={24} />,
+          name: 'TensorFlow & Keras',
+          desc: 'Production-tested deep learning ecosystem with clean high-level model APIs.',
+          tags: ['Keras', 'TF Lite', 'SavedModel', 'Deployment'],
+        },
+        {
+          icon: <Sparkles size={24} />,
+          name: 'LLMs & RAG Systems',
+          desc: 'Build AI agents, semantic embeddings search, and structured API workflows.',
+          tags: ['Embeddings', 'Vector DB', 'Prompting', 'Evals'],
+        },
+        {
+          icon: <Database size={24} />,
+          name: 'Data Visualization',
+          desc: 'Communicate model performance and insights clearly with Matplotlib, Seaborn, and Plotly.',
+          tags: ['Matplotlib', 'Seaborn', 'Feature Importance', 'EDA'],
+        },
+      ]}
+      roles={[
+        {
+          icon: <BarChart3 size={24} />,
+          title: 'Data Scientist',
+          bullets: [
+            'Analyze messy datasets and uncover actionable business patterns',
+            'Train predictive models and design A/B experiments',
+            'Communicate findings cleanly to product teams',
+          ],
+        },
+        {
+          icon: <Brain size={24} />,
+          title: 'Machine Learning Engineer',
+          bullets: [
+            'Train, evaluate, and optimize deep learning architectures',
+            'Build reproducible training and inference APIs',
+            'Monitor drift, latency, and real-world accuracy',
+          ],
+        },
+        {
+          icon: <Sparkles size={24} />,
+          title: 'AI Application Engineer',
+          bullets: [
+            'Integrate foundation models, tool calling, and RAG pipelines',
+            'Design reliable guardrails and automated evaluation suites',
+            'Ship fast interactive AI products for end users',
+          ],
+        },
+      ]}
+      roadmap={[
+        {
+          title: 'Python & Math Intuition (Weeks 1–5)',
+          items: [
+            'Python functions, comprehensions, and virtual environments',
+            'Linear algebra, probability, and gradient intuition (3Blue1Brown)',
+            'Data manipulation with NumPy and Pandas in Jupyter Notebooks',
+          ],
+        },
+        {
+          title: 'Classical Machine Learning (Weeks 6–10)',
+          items: [
+            'Train/test splits, overfitting, regularization, and feature scaling',
+            'Linear/logistic regression, random forests, and gradient boosting',
+            'Complete 2 Kaggle competitions from EDA to submission',
+          ],
+        },
+        {
+          title: 'Deep Learning & AI Apps (Weeks 11–18)',
+          items: [
+            'Neural networks, backpropagation, CNNs, and transformers in PyTorch',
+            'Fine-tuning models and building RAG + LLM tool pipelines',
+            'Deploy an interactive ML/AI demo with FastAPI or Streamlit',
+          ],
+        },
+      ]}
+      resources={[
+        {
+          icon: <BookOpen size={24} />,
+          title: 'Courses & Interactive Practice',
+          links: [
+            { label: 'fast.ai Practical Deep Learning', url: 'https://www.fast.ai/' },
+            { label: 'Kaggle Learn & Datasets', url: 'https://www.kaggle.com/' },
+            { label: 'Coursera AI/ML', url: 'https://www.coursera.org/' },
+            { label: 'edX Data Science', url: 'https://www.edx.org/' },
+          ],
+        },
+        {
+          icon: <Terminal size={24} />,
+          title: 'Official Library Docs',
+          links: [
+            { label: 'PyTorch Documentation', url: 'https://pytorch.org/' },
+            { label: 'Scikit-learn User Guide', url: 'https://scikit-learn.org/' },
+            { label: 'TensorFlow Docs', url: 'https://www.tensorflow.org/' },
+            { label: 'Pandas Documentation', url: 'https://pandas.pydata.org/' },
+          ],
+        },
+        {
+          icon: <Video size={24} />,
+          title: 'Must-Watch Channels',
+          links: [
+            { label: '3Blue1Brown (Neural Networks)', url: 'https://www.youtube.com/c/3Blue1Brown' },
+            { label: 'StatQuest with Josh Starmer', url: 'https://www.youtube.com/c/StatQuest' },
+            { label: 'Krish Naik', url: 'https://www.youtube.com/c/KrishNaik' },
+            { label: 'Sentdex', url: 'https://www.youtube.com/c/Sentdex' },
+          ],
+        },
+      ]}
+      marketStats={[
+        { value: '#1', label: 'Fastest Growing Field' },
+        { value: 'Python', label: 'Primary AI Language' },
+        { value: 'PyTorch', label: 'Top Research & Prod Stack' },
+        { value: '100%', label: 'Project-Portfolio Driven' },
+      ]}
+    />
+  );
+}

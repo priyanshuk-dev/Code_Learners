@@ -1,14 +1,119 @@
-import React from 'react';
-import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
-import { Link, NavLink } from 'react-router-dom';
-const fe = NavLink;
-import Footer from '../components/Footer';
-import { B3, Fr, Ie, Uf, V3, Wa, Xn, Y3, Yf, fs, h3, k3, ps , $a } from '../components/Icons';
+import { BookOpen, Code2, Globe, Layers, Server, Terminal, Video } from 'lucide-react';
+import LanguagePageLayout from '../components/LanguagePageLayout';
+import { JavaScriptIcon } from '../components/BrandIcons';
 
-const b = React;
-const ae = Link;
-const wt = Footer;
-const l = { jsx, jsxs, Fragment };
-function q3(){const c=b.useRef(null),d=b.useRef(null),h=b.useRef(null),u=b.useRef([]),v=b.useRef([]),p=b.useRef([]),S=b.useRef([]),A=b.useRef([]);b.useRef(null);const[y,f]=b.useState(null),[N,m]=b.useState(0);b.useEffect(()=>{const D=c.current;if(!D)return;const B="JavaScript Mastery";let X=0,W=null;D.textContent="";const ue=()=>{X<B.length&&(D.textContent+=B.charAt(X),X++,W=setTimeout(ue,100))};return W=setTimeout(ue,500),()=>{W&&clearTimeout(W),D&&(D.textContent="")}},[]),b.useEffect(()=>{const D=new window.IntersectionObserver(B=>{B.forEach(X=>{X.isIntersecting&&(X.target.style.opacity="1",X.target.style.transform="translateY(0)")})},{threshold:.1,rootMargin:"0px 0px -50px 0px"});return u.current.forEach(B=>{B&&(B.style.opacity="0",B.style.transform="translateY(30px)",B.style.transition="opacity 0.6s ease, transform 0.6s ease",D.observe(B))}),()=>D.disconnect()},[]),b.useEffect(()=>{const D=function(){this.style.transform="translateY(-15px) scale(1.02) rotateY(5deg)"},B=function(){this.style.transform="translateY(0) scale(1) rotateY(0deg)"},X=function(){this.style.transform="scale(0.95)",setTimeout(()=>{this.style.transform=""},150)};[v,p,S,A].forEach(W=>{W.current.forEach(ue=>{ue&&(ue.onmouseenter=D,ue.onmouseleave=B,ue.onclick=X)})})},[]),b.useEffect(()=>{const D=()=>{const B=window.pageYOffset;if(d.current&&h.current){const X=B*-.5;d.current.style.transform=`translateY(${X}px)`,h.current.style.transform=`translateY(${X*.5}px)`}};return window.addEventListener("scroll",D),()=>window.removeEventListener("scroll",D)},[]);const C=D=>{f(D),m(1)},[T,O]=b.useState(!1),Y=()=>{O(!T)};return l.jsxs("div",{className:"javascript-learn-page",children:[l.jsx("nav",{className:"navbar",children:l.jsxs("div",{className:"nav-container",children:[l.jsx("div",{className:"nav-logo",children:l.jsx(ae,{to:"/",children:"CodeLearners"})}),l.jsxs("ul",{className:`nav-menu ${T?"active":""}`,children:[l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/",className:"nav-link",onClick:()=>O(!1),end:!0,children:"Home"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/cards",className:"nav-link",onClick:()=>O(!1),children:"Coding"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/about",className:"nav-link",onClick:()=>O(!1),children:"About"})}),l.jsx("li",{className:"nav-item",children:l.jsx(fe,{to:"/contact",className:"nav-link",onClick:()=>O(!1),children:"Contact"})})]}),l.jsxs("div",{className:`hamburger ${T?"active":""}`,onClick:Y,children:[l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"}),l.jsx("span",{className:"bar"})]})]})}),l.jsxs("header",{className:"hero-section",children:[l.jsxs("div",{className:"hero-content",ref:d,children:[l.jsx("img",{src:"https://upload.wikimedia.org/wikipedia/commons/9/99/Unofficial_JavaScript_logo_2.svg",alt:"JavaScript Logo",className:"hero-logo"}),l.jsx("h1",{children:"Master JavaScript"}),l.jsxs("p",{className:"hero-subtitle",children:["Your journey to becoming a JavaScript pro starts here.",l.jsx("br",{}),"Interactive guides, animated learning, and a roadmap to real-world skills."]}),l.jsx("a",{href:"#platform-select",className:"cta-btn",children:"Start Learning"})]}),l.jsx("div",{className:"hero-bg-anim","aria-hidden":"true"})]}),l.jsx("section",{id:"platform-select",className:"platform-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",ref:D=>u.current[8]=D,children:"Choose Your Platform"}),l.jsx("p",{className:"section-subtitle animate-fade-in-delay",ref:D=>u.current[9]=D,children:"Select your operating system to get personalized installation instructions"}),l.jsx("div",{className:"platform-grid",children:[{icon:l.jsx(Yf,{}),name:"Windows",desc:"Install JavaScript on Windows 10/11",color:"#0078d4"},{icon:l.jsx(fs,{}),name:"macOS",desc:"Install JavaScript on macOS",color:"#000000"},{icon:l.jsx(Uf,{}),name:"Linux",desc:"Install JavaScript on Linux",color:"#fcc624"}].map((D,B)=>l.jsxs("div",{className:`platform-card animate-fade-in-delay ${y===D.name?"selected":""}`,ref:X=>v.current[B]=X,onClick:()=>C(D.name),children:[l.jsx("div",{className:"platform-icon",style:{color:D.color},children:D.icon}),l.jsx("h3",{children:D.name}),l.jsx("p",{children:D.desc}),l.jsx("div",{className:"platform-select-btn",children:y===D.name?"Selected ✓":"Select Platform"})]},D.name))})]})}),l.jsxs("section",{id:"install-guides",className:"install-guides-section",style:{display:y?"block":"none"},children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Install JavaScript"}),l.jsxs("div",{id:"guide-windows",className:"os-guide",style:{display:y==="Windows"?"block":"none",animation:y==="Windows"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install JavaScript on Windows"}),l.jsxs("ol",{className:"install-steps",children:[l.jsxs("li",{children:["Go to the ",l.jsx("a",{href:"https://nodejs.org/en/download/",target:"_blank",rel:"noopener",children:"official Node.js downloads page"}),"."]}),l.jsx("li",{children:"Download the latest LTS version for Windows (choose 64-bit if unsure)."}),l.jsxs("li",{children:["Run the installer as Administrator. ",l.jsx("b",{children:"Important:"}),' Check "Add to PATH" before clicking Install.']}),l.jsx("li",{children:"Click Install Now and wait for the process to finish."}),l.jsxs("li",{children:[l.jsx("b",{children:"Verify:"})," Open ",l.jsx("b",{children:"Command Prompt"})," and run ",l.jsx("code",{children:"node --version"})," and ",l.jsx("code",{children:"npm --version"}),"."]}),l.jsxs("li",{children:[l.jsx("b",{children:"Run JavaScript:"})," Create a file named ",l.jsx("code",{children:"hello.js"})," with ",l.jsx("code",{children:'console.log("Hello, World!");'})," and run ",l.jsx("code",{children:"node hello.js"})]}),l.jsxs("li",{children:["For browser JavaScript, simply create an HTML file and include ",l.jsx("code",{children:"<script>"})," tags."]})]}),l.jsx("img",{src:"https://nodejs.org/static/images/logo.svg",alt:"Node.js Logo",className:"install-img"}),l.jsx("a",{href:"https://nodejs.org/en/docs/guides/getting-started-guide/",target:"_blank",rel:"noopener",className:"resource-link",children:"Node.js Getting Started Guide"})]}),l.jsxs("div",{id:"guide-macos",className:"os-guide",style:{display:y==="macOS"?"block":"none",animation:y==="macOS"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install JavaScript on macOS"}),l.jsxs("ol",{className:"install-steps",children:[l.jsxs("li",{children:["Open ",l.jsx("b",{children:"Terminal"})," and run ",l.jsx("code",{children:"brew install node"})," (requires ",l.jsx("a",{href:"https://brew.sh/",target:"_blank",rel:"noopener",children:"Homebrew"}),")."]}),l.jsxs("li",{children:["Alternatively, download the latest installer from the ",l.jsx("a",{href:"https://nodejs.org/en/download/",target:"_blank",rel:"noopener",children:"official Node.js downloads page"}),"."]}),l.jsxs("li",{children:[l.jsx("b",{children:"Verify:"})," In Terminal, run ",l.jsx("code",{children:"node --version"})," and ",l.jsx("code",{children:"npm --version"}),"."]}),l.jsxs("li",{children:[l.jsx("b",{children:"Run JavaScript:"})," Create a file named ",l.jsx("code",{children:"hello.js"})," with ",l.jsx("code",{children:'console.log("Hello, World!");'})," and run ",l.jsx("code",{children:"node hello.js"})]}),l.jsx("li",{children:"For browser JavaScript, open Safari or Chrome and use the Developer Tools console."})]}),l.jsx("img",{src:"https://nodejs.org/static/images/logo.svg",alt:"Node.js Logo",className:"install-img"}),l.jsx("a",{href:"https://nodejs.org/en/docs/guides/getting-started-guide/",target:"_blank",rel:"noopener",className:"resource-link",children:"Node.js Getting Started Guide"})]}),l.jsxs("div",{id:"guide-linux",className:"os-guide",style:{display:y==="Linux"?"block":"none",animation:y==="Linux"?"fadeInGuide 0.7s cubic-bezier(.77,0,.18,1)":void 0},children:[l.jsx("h3",{children:"Install JavaScript on Linux"}),l.jsxs("ol",{className:"install-steps",children:[l.jsx("li",{children:"Open Terminal."}),l.jsxs("li",{children:["For Ubuntu/Debian: ",l.jsx("code",{children:"sudo apt update && sudo apt install nodejs npm"})]}),l.jsxs("li",{children:["For Fedora: ",l.jsx("code",{children:"sudo dnf install nodejs npm"})]}),l.jsxs("li",{children:["For Arch: ",l.jsx("code",{children:"sudo pacman -S nodejs npm"})]}),l.jsxs("li",{children:[l.jsx("b",{children:"Verify:"})," Run ",l.jsx("code",{children:"node --version"})," and ",l.jsx("code",{children:"npm --version"}),"."]}),l.jsxs("li",{children:[l.jsx("b",{children:"Run JavaScript:"})," Create a file named ",l.jsx("code",{children:"hello.js"})," with ",l.jsx("code",{children:'console.log("Hello, World!");'})," and run ",l.jsx("code",{children:"node hello.js"})]}),l.jsx("li",{children:"For browser JavaScript, use Firefox or Chrome with Developer Tools."})]}),l.jsx("img",{src:"https://nodejs.org/static/images/logo.svg",alt:"Node.js Logo",className:"install-img"}),l.jsx("a",{href:"https://nodejs.org/en/docs/guides/getting-started-guide/",target:"_blank",rel:"noopener",className:"resource-link",children:"Node.js Getting Started Guide"})]})]}),l.jsx("section",{className:"libraries-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Popular JavaScript Libraries"}),l.jsx("div",{className:"libraries-grid",children:[{icon:l.jsx(Y3,{}),name:"React",desc:"UI library for building user interfaces",features:["Component-based","Virtual DOM","Hooks"]},{icon:l.jsx(V3,{}),name:"Vue.js",desc:"Progressive JavaScript framework",features:["Reactive","Component-based","Easy learning"]},{icon:l.jsx(B3,{}),name:"Angular",desc:"Complete framework for web applications",features:["TypeScript","CLI","Enterprise-ready"]},{icon:l.jsx(k3,{}),name:"Node.js",desc:"JavaScript runtime for server-side development",features:["Event-driven","Non-blocking","NPM ecosystem"]},{icon:l.jsx(Ie,{}),name:"Express.js",desc:"Web application framework for Node.js",features:["Minimal","Flexible","Fast"]},{icon:l.jsx($a,{}),name:"Lodash",desc:"Utility library for common programming tasks",features:["Array methods","Object utilities","Performance"]}].map((D,B)=>l.jsxs("div",{className:"library-card animate-fade-in-delay",ref:X=>S.current[B]=X,children:[l.jsx("div",{className:"library-icon",children:D.icon}),l.jsx("h3",{children:D.name}),l.jsx("p",{children:D.desc}),l.jsx("div",{className:"library-features",children:D.features.map(X=>l.jsx("span",{children:X},X))})]},D.name))})]})}),l.jsx("section",{className:"resources-section",children:l.jsxs("div",{className:"container",children:[l.jsx("h2",{className:"section-title animate-fade-in",children:"Learning Resources"}),l.jsx("div",{className:"resources-grid",children:[{icon:l.jsx(ps,{}),title:"Official Documentation",links:[{href:"https://developer.mozilla.org/en-US/docs/Web/JavaScript",text:"MDN Web Docs"},{href:"https://javascript.info/",text:"JavaScript.info"},{href:"https://nodejs.org/docs/",text:"Node.js Docs"},{href:"https://reactjs.org/docs/",text:"React Docs"}]},{icon:l.jsx(Wa,{}),title:"Online Courses",links:[{href:"https://www.udemy.com/",text:"Udemy JavaScript Courses"},{href:"https://www.coursera.org/",text:"Coursera"},{href:"https://www.freecodecamp.org/",text:"freeCodeCamp"},{href:"https://www.codecademy.com/",text:"Codecademy"}]},{icon:l.jsx(Xn,{}),title:"YouTube Channels",links:[{href:"https://www.youtube.com/c/TraversyMedia",text:"Traversy Media"},{href:"https://www.youtube.com/c/TheNetNinja",text:"The Net Ninja"},{href:"https://www.youtube.com/c/ProgrammingWithMosh",text:"Programming with Mosh"},{href:"https://www.youtube.com/c/DevEd",text:"Dev Ed"}]},{icon:l.jsx(Fr,{}),title:"Practice Projects",links:[{href:"https://github.com/topics/javascript",text:"JavaScript Projects"},{href:"https://github.com/trending/javascript",text:"Trending JS Repos"},{href:"https://github.com/30-seconds/30-seconds-of-code",text:"30 Seconds of Code"},{href:"https://github.com/airbnb/javascript",text:"Airbnb Style Guide"}]}].map((D,B)=>l.jsxs("div",{className:"resource-card animate-fade-in-delay",ref:X=>A.current[B]=X,children:[l.jsx("div",{className:"resource-icon",children:D.icon}),l.jsx("h3",{children:D.title}),l.jsx("ul",{children:D.links.map(X=>l.jsx("li",{children:l.jsx("a",{href:X.href,target:"_blank",rel:"noopener",children:X.text})},X.href))})]},D.title))})]})}),l.jsx(wt,{})]})}
+export default function JavaScriptLearn() {
+  return (
+    <LanguagePageLayout
+      badge="Language Academy"
+      title="Master"
+      gradientTitle="JavaScript"
+      subtitle="Set up Node.js LTS cleanly, write modern ES6+ JavaScript, and power interactive React interfaces and backend APIs."
+      heroIcon={<JavaScriptIcon size={64} style={{ color: '#facc15' }} />}
+      stackTags={['Node.js LTS', 'ES6+ / TypeScript', 'React + Vite', 'Express APIs', 'DOM & Async']}
+      osGuides={{
+        windows: {
+          heading: 'Install Node.js & JavaScript Runtime on Windows',
+          officialLabel: 'Download Node.js LTS',
+          officialUrl: 'https://nodejs.org/en/download/',
+          steps: [
+            'Download the LTS (Long-Term Support) installer from nodejs.org or install via winget below.',
+            'Run the installer and keep "Add to PATH" checked so node and npm work in any terminal.',
+            'Restart your terminal and confirm with node -v and npm -v.',
+          ],
+          commandTitle: 'PowerShell (winget)',
+          command: `winget install OpenJS.NodeJS.LTS\nnode -v\nnpm -v`,
+        },
+        macos: {
+          heading: 'Install Node.js on macOS',
+          officialLabel: 'Node.js Getting Started',
+          officialUrl: 'https://nodejs.org/en/docs/guides/getting-started-guide/',
+          steps: [
+            'Install Homebrew if needed, then install Node.js LTS with brew install node.',
+            'Optionally use nvm (Node Version Manager) when working across multiple projects.',
+            'Confirm your installation in Terminal with node -v.',
+          ],
+          commandTitle: 'macOS Terminal (Homebrew)',
+          command: `brew install node\nnode -v\nnpm -v`,
+        },
+        linux: {
+          heading: 'Install Node.js on Linux',
+          officialLabel: 'Node.js Download Options',
+          officialUrl: 'https://nodejs.org/en/download/',
+          steps: [
+            'Use nvm (Node Version Manager) on Linux to get an up-to-date Node.js LTS version instead of old distro packages.',
+            'Reload your shell, install the latest LTS release, and verify with node -v.',
+            'Initialize your first project anytime with npm init -y.',
+          ],
+          commandTitle: 'Linux Terminal (nvm)',
+          command: `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash\nnvm install --lts\nnode -v`,
+        },
+      }}
+      starterCode={{
+        heading: 'Modern JavaScript Essentials',
+        subtitle: 'Save this as app.js and run it in your terminal with node app.js.',
+        filename: 'app.js',
+        language: 'javascript',
+        code: `async function loadLessons() {
+  const topics = ["DOM Events", "Fetch API", "React Components"];
+  return topics.map((topic, i) => \`#\${i + 1} \${topic}\`);
+}
 
-export default q3;
+loadLessons().then((items) => console.log(items.join(" | ")));`,
+      }}
+      librariesTitle="Modern JavaScript Ecosystem"
+      libraries={[
+        {
+          icon: <Code2 size={24} />,
+          name: 'React & Vite',
+          desc: 'Build blazingly fast component UIs with instant hot module replacement.',
+          tags: ['JSX', 'Hooks', 'Fast HMR'],
+        },
+        {
+          icon: <Server size={24} />,
+          name: 'Node.js & Express',
+          desc: 'Run JavaScript on the server to build REST APIs, WebSockets, and automation.',
+          tags: ['REST', 'npm', 'Backend'],
+        },
+        {
+          icon: <Layers size={24} />,
+          name: 'TypeScript',
+          desc: 'Add static types to JavaScript so you catch bugs right inside VS Code before running code.',
+          tags: ['Type Safety', 'Autocomplete', 'Scalable'],
+        },
+      ]}
+      resources={[
+        {
+          icon: <BookOpen size={24} />,
+          title: 'Official Docs & Guides',
+          links: [
+            { label: 'MDN JavaScript Guide', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript' },
+            { label: 'JavaScript.info (Deep Dive)', url: 'https://javascript.info/' },
+            { label: 'React Official Docs', url: 'https://react.dev/' },
+            { label: 'Node.js Documentation', url: 'https://nodejs.org/docs/' },
+          ],
+        },
+        {
+          icon: <Terminal size={24} />,
+          title: 'Code Patterns & Courses',
+          links: [
+            { label: 'freeCodeCamp JS Curriculum', url: 'https://www.freecodecamp.org/' },
+            { label: '30 Seconds of Code', url: 'https://github.com/30-seconds/30-seconds-of-code' },
+            { label: 'Airbnb JS Style Guide', url: 'https://github.com/airbnb/javascript' },
+            { label: 'Codecademy JavaScript', url: 'https://www.codecademy.com/' },
+          ],
+        },
+        {
+          icon: <Video size={24} />,
+          title: 'Top Video Educators',
+          links: [
+            { label: 'Traversy Media', url: 'https://www.youtube.com/c/TraversyMedia' },
+            { label: 'Programming with Mosh', url: 'https://www.youtube.com/c/ProgrammingWithMosh' },
+            { label: 'The Net Ninja', url: 'https://www.youtube.com/c/TheNetNinja' },
+            { label: 'DevelopedByEd', url: 'https://www.youtube.com/@developedbyed' },
+          ],
+        },
+      ]}
+    />
+  );
+}
