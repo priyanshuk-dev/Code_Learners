@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Cloud,
   Code2,
+  MoveHorizontal,
   RotateCcw,
   Smartphone,
   Sparkles,
@@ -61,28 +62,28 @@ const ALL_TRACKS = [
   {
     category: 'languages',
     title: 'Python',
-    desc: 'Windows, macOS & Linux setup + core libraries and learning paths.',
+    desc: 'Interactive beginner guide, OS setup, common error fixes & projects.',
     to: '/python-learn',
     icon: <PythonIcon size={24} />,
   },
   {
     category: 'languages',
     title: 'JavaScript',
-    desc: 'Node.js LTS setup, ES6+ essentials, React & DOM mastery.',
+    desc: 'Interactive lessons, live code runner, Node.js setup & ES6+ essentials.',
     to: '/javascript-learn',
     icon: <JavaScriptIcon size={24} />,
   },
   {
     category: 'languages',
     title: 'C++',
-    desc: 'MinGW/GCC/Clang setup, STL, and systems programming.',
+    desc: 'Compiler setup, step-by-step C++20 guide, STL & memory basics.',
     to: '/cpp-learn',
     icon: <CppIcon size={24} />,
   },
   {
     category: 'languages',
     title: 'VS Code',
-    desc: 'Command palette shortcuts, extensions, and split-pane workflows.',
+    desc: 'Workspace walkthrough, shortcuts trainer, extensions & pro workflow.',
     to: '/vscode-learn',
     icon: <VsCodeIcon size={24} />,
   },
@@ -117,31 +118,102 @@ const ALL_TRACKS = [
 ];
 
 export default function Cards() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  // Continuous angle in card-index units so dragging rotates smoothly in real time
+  const [rotationPos, setRotationPos] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const [flippedCards, setFlippedCards] = useState({});
   const [filter, setFilter] = useState('all');
-  const dragStartX = useRef(null);
+
+  const dragStateRef = useRef({
+    active: false,
+    startX: 0,
+    startRot: 0,
+    movedDistance: 0,
+  });
+  const suppressClickRef = useRef(false);
+  const wheelLockRef = useRef(0);
 
   const total = CAROUSEL_CARDS.length;
+  const activeIndex = ((Math.round(rotationPos) % total) + total) % total;
 
-  const rotateBy = (delta) => {
-    setActiveIndex((prev) => (prev + delta + total) % total);
-  };
+  const rotateBy = useCallback((delta) => {
+    setRotationPos((prev) => Math.round(prev) + delta);
+  }, []);
+
+  const jumpTo = useCallback(
+    (targetIdx) => {
+      setRotationPos((prev) => {
+        const currentMod = ((Math.round(prev) % total) + total) % total;
+        let diff = targetIdx - currentMod;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+        return Math.round(prev) + diff;
+      });
+    },
+    [total]
+  );
 
   const toggleFlip = (idx) => {
     setFlippedCards((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
 
+  useEffect(() => {
+    const handlePointerMove = (e) => {
+      const ds = dragStateRef.current;
+      if (!ds.active) return;
+      const dx = e.clientX - ds.startX;
+      ds.movedDistance = Math.max(ds.movedDistance, Math.abs(dx));
+      // 220px drag = 1 full card step
+      setRotationPos(ds.startRot - dx / 220);
+    };
+
+    const handlePointerUp = () => {
+      const ds = dragStateRef.current;
+      if (!ds.active) return;
+      ds.active = false;
+      setIsDragging(false);
+
+      if (ds.movedDistance > 6) {
+        suppressClickRef.current = true;
+        setTimeout(() => {
+          suppressClickRef.current = false;
+        }, 80);
+      }
+
+      // Snap cleanly to the nearest card
+      setRotationPos((prev) => Math.round(prev));
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerUp);
+
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerUp);
+    };
+  }, []);
+
   const handlePointerDown = (e) => {
-    dragStartX.current = e.clientX;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    // Allow interactive buttons/links inside the card to behave naturally unless dragged
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      startRot: rotationPos,
+      movedDistance: 0,
+    };
+    setIsDragging(true);
   };
 
-  const handlePointerUp = (e) => {
-    if (dragStartX.current === null) return;
-    const diff = e.clientX - dragStartX.current;
-    dragStartX.current = null;
-    if (Math.abs(diff) > 45) {
-      rotateBy(diff < 0 ? 1 : -1);
+  const handleWheel = (e) => {
+    const now = Date.now();
+    if (now - wheelLockRef.current < 280) return;
+    const dominant = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+    if (Math.abs(dominant) > 15) {
+      wheelLockRef.current = now;
+      rotateBy(dominant > 0 ? 1 : -1);
     }
   };
 
@@ -163,9 +235,21 @@ export default function Cards() {
           <h1 className="hero-title" style={{ marginTop: '1rem' }}>
             Pick Your <span className="gradient-text">Stack</span>
           </h1>
-          <p className="hero-subtitle" style={{ margin: '0 auto' }}>
-            Click any card to flip it for details, drag or use arrows to spin the 3D carousel, or jump straight into a track below.
+          <p className="hero-subtitle" style={{ margin: '0 auto 1rem' }}>
+            Drag left or right with your cursor, use arrow keys, or click any card to flip and start learning.
           </p>
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              fontSize: '0.84rem',
+              color: 'var(--cyan)',
+              opacity: 0.9,
+            }}
+          >
+            <MoveHorizontal size={16} /> Grab &amp; drag anywhere on the 3D cards
+          </span>
         </div>
       </section>
 
@@ -174,39 +258,42 @@ export default function Cards() {
           <div
             className="carousel-stage"
             onKeyDown={handleKeyDown}
+            onWheel={handleWheel}
             tabIndex={0}
           >
             <div
-              className="carousel-container"
+              className={`carousel-container ${isDragging ? 'is-dragging' : ''}`}
               onPointerDown={handlePointerDown}
-              onPointerUp={handlePointerUp}
+              onDragStart={(e) => e.preventDefault()}
             >
               <div className="carousel">
                 {CAROUSEL_CARDS.map((card, idx) => {
-                  let offset = idx - activeIndex;
-                  if (offset > total / 2) offset -= total;
-                  if (offset < -total / 2) offset += total;
+                  let offset = idx - rotationPos;
+                  while (offset > total / 2) offset -= total;
+                  while (offset < -total / 2) offset += total;
 
                   const angle = (offset * 360) / total;
                   const rad = (angle * Math.PI) / 180;
                   const tx = Math.sin(rad) * 290;
                   const tz = Math.cos(rad) * 240;
-                  const isFront = offset === 0;
-                  const scale = isFront ? 1 : Math.abs(offset) === 1 ? 0.84 : 0.7;
-                  const opacity = isFront ? 1 : Math.abs(offset) === 1 ? 0.68 : 0.28;
+                  const depth = (Math.cos(rad) + 1) / 2; // 0 (back) -> 1 (front)
+                  const isFront = Math.abs(offset) < 0.35;
+                  const scale = 0.68 + depth * 0.32;
+                  const opacity = 0.24 + depth * 0.76;
 
                   return (
                     <div
                       key={card.language}
-                      className={`memory-card ${flippedCards[idx] ? 'flipped' : ''}`}
+                      className={`memory-card ${flippedCards[idx] ? 'flipped' : ''} ${isDragging ? 'no-transition' : ''}`}
                       style={{
-                        transform: `translateX(${tx.toFixed(1)}px) translateZ(${tz.toFixed(1)}px) rotateY(${angle}deg) scale(${scale})`,
-                        opacity,
-                        zIndex: isFront ? 10 : Math.abs(offset) === 1 ? 5 : 1,
+                        transform: `translateX(${tx.toFixed(1)}px) translateZ(${tz.toFixed(1)}px) rotateY(${angle.toFixed(1)}deg) scale(${scale.toFixed(3)})`,
+                        opacity: opacity.toFixed(2),
+                        zIndex: Math.round(depth * 20),
                       }}
                       onClick={() => {
+                        if (suppressClickRef.current) return;
                         if (!isFront) {
-                          setActiveIndex(idx);
+                          jumpTo(idx);
                         } else {
                           toggleFlip(idx);
                         }
@@ -227,7 +314,8 @@ export default function Cards() {
                             style={{ width: '100%' }}
                             onClick={(e) => {
                               e.stopPropagation();
-                              if (!isFront) setActiveIndex(idx);
+                              if (suppressClickRef.current) return;
+                              if (!isFront) jumpTo(idx);
                               toggleFlip(idx);
                             }}
                           >
@@ -245,6 +333,7 @@ export default function Cards() {
                               className="btn btn-secondary btn-sm"
                               onClick={(e) => {
                                 e.stopPropagation();
+                                if (suppressClickRef.current) return;
                                 toggleFlip(idx);
                               }}
                             >
@@ -253,7 +342,10 @@ export default function Cards() {
                             <Link
                               to={card.learnLink}
                               className="btn btn-primary btn-sm"
-                              onClick={(e) => e.stopPropagation()}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (suppressClickRef.current) e.preventDefault();
+                              }}
                             >
                               Start <ArrowRight size={14} />
                             </Link>
@@ -281,7 +373,7 @@ export default function Cards() {
                     key={c.language}
                     type="button"
                     className={`carousel-dot ${idx === activeIndex ? 'active' : ''}`}
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => jumpTo(idx)}
                     aria-label={`Select ${c.language}`}
                   />
                 ))}
@@ -304,7 +396,7 @@ export default function Cards() {
           <div className="section-header">
             <h2 className="section-title">Explore All 8 Tracks</h2>
             <p className="section-subtitle">
-              Filter by setup guides or full career roadmaps.
+              Filter by guided language academies or full career roadmaps.
             </p>
           </div>
 

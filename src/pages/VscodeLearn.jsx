@@ -11,8 +11,178 @@ import {
   Zap,
 } from 'lucide-react';
 import LanguagePageLayout from '../components/LanguagePageLayout';
+import InteractiveGuide from '../components/InteractiveGuide';
 import TiltCard from '../components/TiltCard';
 import { VsCodeIcon } from '../components/BrandIcons';
+
+const VSCODE_MODULES = [
+  {
+    id: 'vsc-1',
+    title: 'Open a Folder (Not Just a Single File)',
+    duration: '4 min',
+    explanation:
+      'The #1 beginner mistake in VS Code is opening one lonely file instead of your project folder. Always open the folder so Explorer, the terminal, and relative paths work automatically.',
+    mentalModel:
+      'Think of File → Open Folder as setting your "home base" so VS Code’s terminal starts right inside your project.',
+    filename: 'terminal',
+    codeLanguage: 'bash',
+    code: `mkdir my-first-project\ncd my-first-project\ncode .`,
+    expectedOutput: `Opens VS Code anchored inside my-first-project/`,
+    lineByLine: [
+      { snippet: 'mkdir my-first-project', meaning: 'Creates a clean new project folder.' },
+      { snippet: 'cd my-first-project', meaning: 'Moves your terminal inside that folder.' },
+      { snippet: 'code .', meaning: 'The dot (.) tells VS Code to open the current folder.' },
+    ],
+    commonMistake:
+      'Opening 5 random files from Downloads—leading to broken imports and terminal "file not found" errors.',
+    challenge: {
+      prompt: 'Open any folder in VS Code, press Ctrl + ` (backtick) to open the integrated terminal, and run pwd (or cd on Windows) to verify your path.',
+      hint1: 'Backtick (`) is the key right above Tab and left of 1.',
+      hint2: 'You can also click Terminal → New Terminal from the top menu.',
+      solution: `Ctrl + \`   # Opens integrated terminal inside your folder`,
+    },
+    quiz: {
+      question: 'What does running "code ." in your terminal do?',
+      options: [
+        'Deletes all files',
+        'Opens the current folder in VS Code',
+        'Runs Python automatically',
+        'Installs Node.js',
+      ],
+      correctIndex: 1,
+      explanation: 'In terminal commands, "." represents your current directory, so "code ." opens it in VS Code.',
+    },
+  },
+  {
+    id: 'vsc-2',
+    title: 'Auto Save & Format on Save',
+    duration: '5 min',
+    explanation:
+      'Beginners constantly hit "why didn’t my code change?" because they forgot to save their edited tab (marked by a white dot). Turn on Auto Save and Format On Save right away.',
+    mentalModel:
+      'A white dot on the editor tab means "unsaved changes"—your terminal or browser cannot see unsaved edits.',
+    filename: 'settings.json',
+    codeLanguage: 'json',
+    code: `{\n  "files.autoSave": "afterDelay",\n  "editor.formatOnSave": true,\n  "editor.tabSize": 2,\n  "editor.bracketPairColorization.enabled": true\n}`,
+    expectedOutput: `Clean auto-saved & auto-indented code on every edit`,
+    lineByLine: [
+      { snippet: '"files.autoSave": "afterDelay"', meaning: 'Saves edits automatically 1 second after you stop typing.' },
+      { snippet: '"editor.formatOnSave": true', meaning: 'Beautifies messy indentation whenever you save.' },
+      { snippet: '"editor.bracketPairColorization.enabled": true', meaning: 'Colors matching (), [], {} brackets natively—no extension needed!' },
+    ],
+    commonMistake:
+      'Installing old deprecated "Bracket Pair Colorizer" extensions when VS Code already has this built in faster natively.',
+    challenge: {
+      prompt: 'Press Ctrl + , (Cmd + , on Mac) to open Settings, search "format on save", and enable the checkbox.',
+      hint1: 'You can also open JSON settings via Command Palette → "Preferences: Open User Settings (JSON)".',
+      hint2: 'Pair Format On Save with Prettier as your Default Formatter.',
+      solution: `"editor.defaultFormatter": "esbenp.prettier-vscode"`,
+    },
+    quiz: {
+      question: 'What does a white dot on a VS Code file tab mean?',
+      options: [
+        'The file has an error',
+        'The file has unsaved changes',
+        'Git committed the file',
+        'The file is read-only',
+      ],
+      correctIndex: 1,
+      explanation: 'A dot on the tab indicates unsaved changes—save with Ctrl + S (or enable Auto Save) before running your code.',
+    },
+  },
+  {
+    id: 'vsc-3',
+    title: 'Command Palette & Quick Open Mastery',
+    duration: '5 min',
+    explanation:
+      'Stop hunting through 10 nested menus. With two shortcuts (Ctrl + P and Ctrl + Shift + P), you can open any file or trigger any setting in under 1 second.',
+    mentalModel:
+      'Ctrl + P finds FILES; Ctrl + Shift + P finds COMMANDS.',
+    filename: 'shortcuts.txt',
+    codeLanguage: 'text',
+    code: `Ctrl + P         -> Jump to any file by typing part of its name\nCtrl + Shift + P -> Run ANY VS Code command or setting\nCtrl + \\         -> Split your screen to view two files side by side`,
+    expectedOutput: `Instant navigation without touching your mouse`,
+    lineByLine: [
+      { snippet: 'Ctrl + P', meaning: 'Fuzzy-searches filenames (typing "pyl" opens PythonLearn.jsx).' },
+      { snippet: 'Ctrl + Shift + P', meaning: 'Opens commands prefixed with ">".' },
+      { snippet: 'Ctrl + \\', meaning: 'Splits the editor so you can compare HTML/CSS or code/tests.' },
+    ],
+    commonMistake:
+      'Manually expanding dozens of folders in the sidebar when Ctrl + P jumps straight there.',
+    challenge: {
+      prompt: 'Press Ctrl + Shift + P, type "Theme", and preview "Color Theme" with your arrow keys!',
+      hint1: 'On macOS, replace Ctrl with Cmd.',
+      hint2: 'Press Enter to apply or Esc to cancel.',
+      solution: `Ctrl + Shift + P -> Preferences: Color Theme`,
+    },
+    quiz: {
+      question: 'Which shortcut opens ANY file in your project by typing part of its name?',
+      options: ['Ctrl + F', 'Ctrl + P', 'Ctrl + B', 'F2'],
+      correctIndex: 1,
+      explanation: 'Ctrl + P (Cmd + P on Mac) opens Quick Open to jump straight to any file.',
+    },
+  },
+  {
+    id: 'vsc-4',
+    title: 'Built-in Git Source Control Workflow',
+    duration: '6 min',
+    explanation:
+      'Never lose your code again! VS Code’s Source Control tab (3rd icon on the left) lets you review every single line you edited, commit snapshots, and push to GitHub visually.',
+    mentalModel:
+      'Stage (+) selects files for your snapshot → Commit saves the snapshot locally → Sync/Push backs it up to GitHub.',
+    filename: 'git_workflow.sh',
+    codeLanguage: 'bash',
+    code: `git status\ngit add .\ngit commit -m "Describe what you changed"\ngit push origin main`,
+    expectedOutput: `Your code is safely backed up on GitHub!`,
+    lineByLine: [
+      { snippet: 'git status', meaning: 'Shows which files you modified or added.' },
+      { snippet: 'git add .', meaning: 'Stages all changed files for the next commit.' },
+      { snippet: 'git commit -m "..."', meaning: 'Creates a permanent restore point with a message.' },
+      { snippet: 'git push origin main', meaning: 'Uploads your commits to GitHub so you never lose your code.' },
+    ],
+    commonMistake:
+      'Working for weeks without committing or pushing to GitHub—always push after each working feature!',
+    challenge: {
+      prompt: 'Click the Source Control icon (Ctrl + Shift + G) in VS Code to inspect diffs before committing.',
+      hint1: 'Green lines mean added code; red lines mean removed code.',
+      hint2: 'Never commit node_modules/ — keep it inside .gitignore.',
+      solution: `Always verify .gitignore includes node_modules and dist before git add .`,
+    },
+    quiz: {
+      question: 'Which file prevents VS Code and Git from uploading huge folders like node_modules to GitHub?',
+      options: ['package.json', '.gitignore', 'README.md', 'index.html'],
+      correctIndex: 1,
+      explanation: '.gitignore tells Git which folders/files (like node_modules and .env secrets) to ignore.',
+    },
+  },
+];
+
+const VSCODE_ERRORS = [
+  {
+    shortTitle: 'code command not found',
+    raw: `zsh: command not found: code`,
+    plainMeaning: 'macOS or Windows does not have the VS Code "code" CLI shortcut linked into PATH yet.',
+    fix: 'Open VS Code -> Press Cmd/Ctrl + Shift + P -> run: Shell Command: Install "code" command in PATH (or re-run Windows installer with "Add to PATH" checked).',
+  },
+  {
+    shortTitle: 'Code changes did not update',
+    raw: `(Old output keeps appearing in terminal/browser)`,
+    plainMeaning: 'You edited the file in VS Code without saving it first (look for the white dot on the tab).',
+    fix: 'Press Ctrl + S (Cmd + S on Mac), or turn on File -> Auto Save so every edit saves automatically.',
+  },
+  {
+    shortTitle: 'Wrong Python / Node interpreter',
+    raw: `ModuleNotFoundError: No module named '...'`,
+    plainMeaning: 'VS Code is pointing to your global Python instead of your project’s .venv virtual environment.',
+    fix: 'Press Ctrl + Shift + P -> "Python: Select Interpreter" -> pick the one inside ./.venv!',
+  },
+  {
+    shortTitle: 'Git shows 5,000+ changes',
+    raw: `5,000+ untracked files in Source Control`,
+    plainMeaning: 'You initialized Git before creating a .gitignore file, so Git is tracking node_modules or .venv.',
+    fix: 'Add node_modules, dist, and .venv to a .gitignore file in your project root.',
+  },
+];
 
 const SHORTCUTS = [
   { key: 'Ctrl + P', mac: 'Cmd + P', desc: 'Quick Open any file in your workspace' },
@@ -195,9 +365,9 @@ export default function VscodeLearn() {
       badge="Editor Academy"
       title="Master"
       gradientTitle="VS Code"
-      subtitle="Install Visual Studio Code properly, enable the `code` terminal command, and unlock pro shortcuts and extensions."
+      subtitle="Install Visual Studio Code properly, follow our interactive beginner workflow guide, and master pro shortcuts and extensions."
       heroIcon={<VsCodeIcon size={64} style={{ color: '#22d3ee' }} />}
-      stackTags={['Command Palette', 'Integrated Terminal', 'Extensions', 'Git Integration', 'Format on Save']}
+      stackTags={['4 Guided Modules', 'Shortcuts Trainer', 'Auto Save & Format', 'Git Source Control', 'Extensions']}
       osGuides={{
         windows: {
           heading: 'Install VS Code on Windows 10 / 11',
@@ -236,6 +406,14 @@ export default function VscodeLearn() {
           command: `sudo snap install code --classic\ncode --version`,
         },
       }}
+      guidedSection={
+        <InteractiveGuide
+          storageKey="vscode"
+          languageName="VS Code"
+          modules={VSCODE_MODULES}
+          commonErrors={VSCODE_ERRORS}
+        />
+      }
       extraSection={<VscodeExtras />}
       resources={[
         {

@@ -1,36 +1,38 @@
 import { Link } from 'react-router-dom';
+import { SITE_CONFIG } from '../config/siteConfig';
 import {
   GitHubIcon,
   LinkedInIcon,
   XIcon,
   InstagramIcon,
-  YouTubeIcon,
 } from './BrandIcons';
 
 export default function Footer() {
+  const { social, brandName } = SITE_CONFIG;
+
   return (
     <footer className="site-footer glass-footer">
       <div className="footer-main">
         <div className="footer-brand-row">
           <div className="footer-brand">
-            <span className="footer-brand-title">CodeLearners</span>
+            <span className="footer-brand-title">{brandName}</span>
             <p className="footer-brand-sub">
               Interactive coding roadmaps, verified setup guides, and hands-on developer stacks.
             </p>
           </div>
           <div className="footer-social" aria-label="Social Links">
             <a
-              href="https://github.com/"
+              href={social.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              title="GitHub"
+              title="GitHub (@priyanshuk-dev)"
               className="footer-social-btn"
             >
               <GitHubIcon size={19} />
             </a>
             <a
-              href="https://www.linkedin.com/"
+              href={social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -40,34 +42,24 @@ export default function Footer() {
               <LinkedInIcon size={18} />
             </a>
             <a
-              href="https://x.com/"
+              href={social.x}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X (formerly Twitter)"
-              title="X"
+              title="X (@Ariyanmorrya)"
               className="footer-social-btn"
             >
               <XIcon size={17} />
             </a>
             <a
-              href="https://www.instagram.com/"
+              href={social.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              title="Instagram"
+              title="Instagram (@ariyan_02u)"
               className="footer-social-btn"
             >
               <InstagramIcon size={18} />
-            </a>
-            <a
-              href="https://www.youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-              title="YouTube"
-              className="footer-social-btn"
-            >
-              <YouTubeIcon size={19} />
             </a>
           </div>
         </div>
@@ -88,7 +80,7 @@ export default function Footer() {
         </nav>
 
         <div className="footer-bottom-bar">
-          <p className="footer-copy">© 2026 CodeLearners — Built for builders &amp; learners.</p>
+          <p className="footer-copy">© 2026 {brandName} — Built for builders &amp; learners.</p>
         </div>
       </div>
     </footer>

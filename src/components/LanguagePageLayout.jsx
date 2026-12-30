@@ -19,7 +19,7 @@ export default function LanguagePageLayout({
   heroIcon,
   stackTags,
   osGuides,
-  starterCode,
+  guidedSection,
   librariesTitle = 'Essential Ecosystem & Libraries',
   libraries,
   resources,
@@ -42,12 +42,12 @@ export default function LanguagePageLayout({
               </h1>
               <p className="hero-subtitle">{subtitle}</p>
               <div className="hero-actions" style={{ marginBottom: 0 }}>
-                <a href="#setup-guide" className="btn btn-primary">
-                  Start Setup <ArrowRight size={17} />
+                <a href="#guided-curriculum" className="btn btn-primary">
+                  Start Guided Lessons <ArrowRight size={17} />
                 </a>
-                <Link to="/cards" className="btn btn-secondary">
-                  All Tracks
-                </Link>
+                <a href="#setup-guide" className="btn btn-secondary">
+                  OS Setup
+                </a>
               </div>
             </div>
 
@@ -70,9 +70,9 @@ export default function LanguagePageLayout({
       <section id="setup-guide" className="page-section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title">Choose Your Operating System</h2>
+            <h2 className="section-title">Step 0: Choose Your Operating System</h2>
             <p className="section-subtitle">
-              Select your platform below to get verified installation steps and copyable terminal commands.
+              Get your tools installed cleanly first—then follow the interactive step-by-step lessons right below.
             </p>
           </div>
 
@@ -132,23 +132,7 @@ export default function LanguagePageLayout({
         </div>
       </section>
 
-      {starterCode && (
-        <section className="page-section">
-          <div className="container">
-            <div className="section-header">
-              <h2 className="section-title">{starterCode.heading}</h2>
-              <p className="section-subtitle">{starterCode.subtitle}</p>
-            </div>
-            <div style={{ maxWidth: 820, margin: '0 auto' }}>
-              <CodeBlock
-                title={starterCode.filename}
-                language={starterCode.language}
-                code={starterCode.code}
-              />
-            </div>
-          </div>
-        </section>
-      )}
+      {guidedSection}
 
       {extraSection}
 
@@ -158,7 +142,7 @@ export default function LanguagePageLayout({
             <div className="section-header">
               <h2 className="section-title">{librariesTitle}</h2>
               <p className="section-subtitle">
-                Popular packages and tools developers pair with this stack every day.
+                Popular packages and tools developers pair with this stack once you finish the basics.
               </p>
             </div>
             <div className="grid-3">
@@ -206,6 +190,12 @@ export default function LanguagePageLayout({
                 </ul>
               </TiltCard>
             ))}
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
+            <Link to="/cards" className="btn btn-secondary">
+              Back to All Learning Tracks
+            </Link>
           </div>
         </div>
       </section>

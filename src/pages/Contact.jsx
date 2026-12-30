@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { Mail, Phone, Send, Sparkles, User } from 'lucide-react';
 import TiltCard from '../components/TiltCard';
+import { SITE_CONFIG } from '../config/siteConfig';
 import {
-  FacebookIcon,
   GitHubIcon,
   InstagramIcon,
   LinkedInIcon,
-  TelegramIcon,
   XIcon,
 } from '../components/BrandIcons';
 
@@ -17,6 +16,7 @@ function encodeFormData(data) {
 }
 
 export default function Contact() {
+  const { email, phones, social } = SITE_CONFIG;
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -59,7 +59,7 @@ export default function Contact() {
     }
   };
 
-  const mailtoHref = `mailto:projectteamlcet@gmail.com?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(
     `CodeLearners Support: ${form.name || 'Question'}`
   )}&body=${encodeURIComponent(form.message || '')}`;
 
@@ -87,56 +87,74 @@ export default function Contact() {
                 Contact Details
               </h2>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                Connect directly via email, phone, or our community channels.
+                Connect directly via email, phone, or social profiles.
               </p>
 
               <div className="contact-info-row">
                 <Mail size={20} style={{ color: 'var(--cyan)', flexShrink: 0 }} />
                 <div>
                   <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Email</div>
-                  <a href="mailto:projectteamlcet@gmail.com" style={{ textDecoration: 'none', fontWeight: 600 }}>
-                    projectteamlcet@gmail.com
+                  <a href={`mailto:${email}`} style={{ textDecoration: 'none', fontWeight: 600 }}>
+                    {email}
                   </a>
                 </div>
               </div>
 
-              <div className="contact-info-row">
-                <Phone size={20} style={{ color: 'var(--cyan)', flexShrink: 0 }} />
-                <div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Support Line 1</div>
-                  <span style={{ fontWeight: 600 }}>1613523846</span>
+              {phones.map((phone, idx) => (
+                <div key={phone} className="contact-info-row">
+                  <Phone size={20} style={{ color: 'var(--cyan)', flexShrink: 0 }} />
+                  <div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                      Support Line {idx + 1}
+                    </div>
+                    <span style={{ fontWeight: 600 }}>{phone}</span>
+                  </div>
                 </div>
-              </div>
-
-              <div className="contact-info-row">
-                <Phone size={20} style={{ color: 'var(--cyan)', flexShrink: 0 }} />
-                <div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Support Line 2</div>
-                  <span style={{ fontWeight: 600 }}>9646100415</span>
-                </div>
-              </div>
+              ))}
 
               <div>
                 <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
-                  Social Channels
+                  Social Profiles
                 </div>
                 <div className="footer-social">
-                  <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="footer-social-btn">
+                  <a
+                    href={social.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    title="GitHub (@priyanshuk-dev)"
+                    className="footer-social-btn"
+                  >
                     <GitHubIcon size={18} />
                   </a>
-                  <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="footer-social-btn">
+                  <a
+                    href={social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    title="LinkedIn"
+                    className="footer-social-btn"
+                  >
                     <LinkedInIcon size={17} />
                   </a>
-                  <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X" className="footer-social-btn">
+                  <a
+                    href={social.x}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X (formerly Twitter)"
+                    title="X (@Ariyanmorrya)"
+                    className="footer-social-btn"
+                  >
                     <XIcon size={16} />
                   </a>
-                  <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="footer-social-btn">
-                    <TelegramIcon size={18} />
-                  </a>
-                  <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="footer-social-btn">
-                    <FacebookIcon size={18} />
-                  </a>
-                  <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="footer-social-btn">
+                  <a
+                    href={social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    title="Instagram (@ariyan_02u)"
+                    className="footer-social-btn"
+                  >
                     <InstagramIcon size={18} />
                   </a>
                 </div>
