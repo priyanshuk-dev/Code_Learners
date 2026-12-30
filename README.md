@@ -26,4 +26,4 @@ Here is an overview of the Code-Learner client application architecture and depl
 
 ## Author
 
-Built by **Priyanshu Kumar** — [Portfolio](https://priyanshu-kumar-sable.vercel.app) · [GitHub](https://github.com/Royallover143) · [LinkedIn](https://www.linkedin.com/in/priyanshu-morrya-5b5581339)
+Built by **Priyanshu Kumar** — [Portfolio](https://priyanshu-kumar-sable.vercel.app) · [GitHub](https://github.com/priyanshuk-dev) · [LinkedIn](https://www.linkedin.com/in/priyanshu-morrya-5b5581339)
